@@ -27,8 +27,9 @@
 #   Practical<TAB>URL
 #   practical_0<TAB>https://zenodo.org/.../Practical0.zip?download=1
 #   practical_1<TAB>https://.../A.zip?download=1,https://.../B.zip?download=1
-# Multiple URLs are comma-separated. Point several practicals at the same URL to
-# download that (multi-GB) dataset only once and share it.
+# Multiple URLs are comma-separated. A trailing "#name" on a URL sets the folder
+# under data/ (default: the archive's filename stem). Point several practicals at
+# the same URL to download that (multi-GB) dataset only once and share it.
 ###############################################################################
 
 set -euo pipefail
@@ -204,6 +205,15 @@ compute_data_name() {
     printf '%s' "$name"
 }
 
+# Folder name for a dataset URL: the archive's stem, or the name after a
+# trailing "#" if given (e.g. .../Practical_5.zip?download=1#Practical5).
+dataset_name() {
+    local url="$1" base
+    if [[ "$url" == *#* ]]; then printf '%s' "${url##*#}"; return 0; fi
+    base="${url##*/}"; base="${base%%\?*}"   # strip path + query string
+    compute_data_name "$base"
+}
+
 # Download + extract ONE archive into the central <DEST>/data dir, keyed on the
 # archive's own filename stem (e.g. data/Practical0) unless that collides with a
 # different URL (see resolve_dataset_dir). A dataset shared by several practicals
@@ -212,8 +222,9 @@ compute_data_name() {
 fetch_dataset() {
     local for_name="$1" url="$2"
 
-    local base="${url##*/}"; base="${base%%\?*}"   # strip path + query string
-    local data_name; data_name="$(compute_data_name "$base")"
+    local src="${url%%#*}"                          # "#name" only sets the folder name
+    local base="${src##*/}"; base="${base%%\?*}"   # strip path + query string
+    local data_name; data_name="$(dataset_name "$url")"
     local kind; kind="$(archive_kind "$base")"
     local data_dir="${DEST}/data"
     mkdir -p "$data_dir"
@@ -230,7 +241,7 @@ fetch_dataset() {
     archive_file="$(mktemp "${TMPDIR:-/tmp}/${data_name}.XXXXXX")"
     stage="$(mktemp -d "${data_dir}/.stage.XXXXXX")"   # same FS as dest -> atomic move
     log "Downloading dataset ${BOLD}${data_name}${RESET} for ${for_name} from Zenodo: ${url}"
-    if ! curl -fL --progress-bar "$url" -o "$archive_file"; then
+    if ! curl -fL --progress-bar "$src" -o "$archive_file"; then
         err "Failed to download dataset '${data_name}'."
         rm -f "$archive_file"; rm -rf "$stage"; return 1
     fi
@@ -394,8 +405,7 @@ download_all() {
 # <data_dir> (matching ".source_url"), or nothing if it hasn't been downloaded.
 find_dataset_dir() {
     local url="$1" data_dir="$2"
-    local base="${url##*/}"; base="${base%%\?*}"
-    local data_name; data_name="$(compute_data_name "$base")"
+    local data_name; data_name="$(dataset_name "$url")"
     local candidate; candidate="$(resolve_dataset_dir "$url" "$data_name" "$data_dir")"
     [ -d "$candidate" ] && printf '%s' "$candidate"
 }

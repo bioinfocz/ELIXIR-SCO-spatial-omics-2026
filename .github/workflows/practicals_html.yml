@@ -1,0 +1,131 @@
+# Runs the practical notebooks in the root pixi env and commits their HTML exports to practicals/html/.
+name: Practical HTMLs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'practicals/practical_*/**'
+  workflow_dispatch:
+    inputs:
+      practicals:
+        description: 'Practicals to build, e.g. "2 5", or "all"'
+        default: all
+
+permissions:
+  contents: read
+
+# Queue runs instead of running two at once, so their commits don't collide.
+concurrency:
+  group: practicals-html-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pick practicals to build
+        id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          INPUT: ${{ inputs.practicals }}
+        run: |
+          all="0 1 2 3 4 5 8 9"
+          if [ "$EVENT" = workflow_dispatch ]; then
+            sel="${INPUT:-all}"; [ "$sel" = all ] && sel="$all"
+          elif ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            sel="$all"   # new branch or force push: no usable base to diff against
+          else
+            sel=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" | sed -n 's#^practicals/practical_\([0-9]*\)/.*#\1#p' | sort -u)
+          fi
+          nums=$(for n in $sel; do [[ " $all " == *" $n "* ]] && echo "$n"; done || true)
+          echo "Building: ${nums:-nothing}"
+          echo "matrix=$(printf '%s\n' $nums | jq -Rsc 'split("\n") | map(select(. != ""))')" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: detect
+    if: needs.detect.outputs.matrix != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        practical: ${{ fromJSON(needs.detect.outputs.matrix) }}
+    env:
+      P: ${{ matrix.practical }}
+      WORK: ${{ github.workspace }}/../work
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.84.2
+          cache: true
+          activate-environment: true
+
+      # Same script and layout as the course VM (work/practical_N next to work/data/),
+      # then this commit's practical folder replaces the one the script fetched.
+      - name: Download practical and data
+        run: |
+          bash docker/download_labs.sh -f docker/practical_data.tsv -d "$WORK" -b "$GITHUB_REF_NAME" "$P"
+          rm -rf "$WORK/practical_$P"
+          cp -a "practicals/practical_$P" "$WORK/"
+
+      - name: Run notebook and export HTML
+        working-directory: ${{ github.workspace }}/../work/practical_${{ matrix.practical }}
+        run: |
+          case "$P" in
+            0) nb=Practical0_DataFormats ;;
+            1) nb=Practical1_Segmentation_Cellpose ;;
+            2) nb=p2_imaging_based_data_analysis ;;
+            3) nb=p3_segmentation_sainsc ;;
+            4) nb=p4-Sequence-based_Data_Analysis ;;
+            5) nb=p5_integration_sc ;;
+            8) nb=p8_niche_domain ;;
+            9) nb=p9_ccc ;;
+          esac
+          jupyter nbconvert --to html --execute \
+            --ExecutePreprocessor.kernel_name=python3 --ExecutePreprocessor.timeout=-1 \
+            --output-dir "$RUNNER_TEMP/html" "$nb.ipynb"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: html-${{ matrix.practical }}
+          path: ${{ runner.temp }}/html/*.html
+          if-no-files-found: error
+          retention-days: 7
+
+  commit:
+    needs: build
+    # Commit whatever practicals succeeded, even if others failed.
+    if: ${{ !cancelled() && needs.build.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: html-*
+          merge-multiple: true
+          path: practicals/html
+
+      - name: Commit and push
+        run: |
+          git add -A practicals/html
+          if git diff --cached --quiet; then echo "No HTML changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate practical HTMLs (${GITHUB_SHA::7})"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
