@@ -35,7 +35,7 @@ website:
       #       text: "Practical 3: Integration with scRNA-seq"
     right:
       - icon: github
-        href: https://github.com/elixir-europe-training/ELIXIR-SCO-spatial-omics-2026/
+        href: https://github.com/bioinfocz/ELIXIR-SCO-spatial-omics-2026/
         aria-label: GitHub
   sidebar:
     logo: assets/ELIXIR1.png

@@ -130,7 +130,7 @@ practical_0	https://zenodo.org/records/17641420/files/Practical0.zip?download=1
 - The header row, blank lines, and lines starting with `#` are ignored.
 - Use a real **tab** between the two columns, not spaces.
 
-To add a dataset for a practical, upload the `.zip` to Zenodo, copy its download URL, and add a row. Its contents extract to `work/data/<ArchiveName>/`, where `<ArchiveName>` is the zip filename without `.zip` (e.g. `Practical0.zip` → `work/data/Practical0/`); reference it from your notebook via that central path.
+To add a dataset for a practical, upload the `.zip` to Zenodo, copy its download URL, and add a row. Its contents extract to `work/data/<ArchiveName>/`, where `<ArchiveName>` is the zip filename without `.zip` (e.g. `Practical0.zip` → `work/data/Practical0/`); reference it from your notebook via that central path. To use a different folder name, end the URL with `#<name>` (e.g. `...Practical_5.zip?download=1#Practical5` → `work/data/Practical5/`). A URL that is not an archive is saved as is, inside `work/data/<FileName>/`.
 
 Multiple datasets for one practical can be listed as **comma-separated URLs**. To share a dataset between practicals, point them at the **same URL** so it is downloaded only once:
 
@@ -143,4 +143,4 @@ See the [Contributor Wiki](https://github.com/elixir-europe-training/ELIXIR-SCO-
 
 # GitHub Actions
 
-GitHub Actions are set up to build and push the Docker image to GitHub container registry (GHCR) whenever changes are made to `docker/jupyter/`, `docker/download_labs.sh` or the root `pixi.toml`/`pixi.lock`. On the bioinfocz fork the workflows are currently disabled. The workflow is defined in the `.github/workflows/build_push.yml` file, which specifies the conditions under which the images should be built and pushed.
+The Docker image is not built by CI; build it locally as described above. `.github/workflows/practicals_html.yml` runs each changed practical with this script and the root pixi env, and commits its HTML export to `practicals/html/`.
