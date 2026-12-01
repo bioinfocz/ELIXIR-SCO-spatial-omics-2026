@@ -80,6 +80,9 @@ jobs:
 
       - name: Run notebook and export HTML
         working-directory: ${{ github.workspace }}/../work/practical_${{ matrix.practical }}
+        env:
+          # plotly's default in a kernel saves only its own mimetype, which the HTML export drops
+          PLOTLY_RENDERER: plotly_mimetype+notebook
         run: |
           case "$P" in
             0) nb=Practical0_DataFormats ;;

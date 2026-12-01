@@ -1,2 +1,3 @@
 [lint]
+ignore = ["RUF007", "BLE001"]
 per-file-ignores = { "*.ipynb" = ["I001"] }
