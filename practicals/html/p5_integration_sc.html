@@ -7920,7 +7920,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Read-data">Read data<a class="anchor-link" href="#Read-data">¶</a></h3><p>We will read the AnnData object that has been filtered to have only section 80 and QC was performed from the authors of the study. The data can be found in the Zenodo directory provided.</p>
+<h3 id="Read-data">Read data<a class="anchor-link" href="#Read-data">¶</a></h3><p>We will read an AnnData object that contains only section 80, after quality control by the authors of the study. The data is in the Zenodo record provided.</p>
 </div>
 </div>
 </div>
@@ -7969,7 +7969,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Reminder from Practical 0:</strong> Spatial coordinates, being metadata about cells/spots are stored either in <strong><code>.obs</code></strong> or <strong><code>.obsm</code></strong> Spot metadata also contains info about class, subclass, neurotransmitter, patient metadata and section.</p>
+<p><strong>Reminder from Practical 0:</strong> Spatial coordinates, being metadata about cells/spots are stored either in <strong><code>.obs</code></strong> or <strong><code>.obsm</code></strong>. Cell metadata also contains the class, subclass, neurotransmitter, donor metadata and section.</p>
 </div>
 </div>
 </div>
@@ -8195,7 +8195,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Some spatial tools require the spatial coordinates can be stored as <code>spatial</code> or <code>X_spatial</code></p>
+<p>Some tools expect the coordinates in <code>.obsm['spatial']</code> or <code>.obsm['X_spatial']</code>, so we copy <code>x</code> and <code>y</code> there.</p>
 </div>
 </div>
 </div>
@@ -8259,7 +8259,7 @@ a.anchor-link {
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[6]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>0</pre>
+<pre>12</pre>
 </div>
 </div>
 </div>
@@ -8375,7 +8375,12 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>SpaGE takes as input the (targeted) spatial dataset (query) and a single-cell RNA dataset used as reference. The two datasets should be generated under the same conditions (same species, tissue, region) as much as possible.</p>
-<p>We will use <a href="https://www.nature.com/articles/s41586-023-06812-z">Mouse whole-brain transcriptomic cell type atlas (Hongkui Zeng)</a>.This scRNAseq dataset profiled 7 million cells (approximately 4.0 million cells passing quality control). More in detail:</p>
+<p>SpaGE works in two steps:</p>
+<ol>
+<li>Using the genes shared by both datasets, it aligns them in a common space with the domain adaptation method PRECISE. PRECISE matches the principal components of the two datasets into pairs of "principal vectors"; <code>n_pv</code> below sets how many are computed, and only the pairs that are similar enough are kept.</li>
+<li>For each spatial cell, it finds the 50 nearest single cells in that space and predicts each unmeasured gene as their weighted average expression.</li>
+</ol>
+<p>We will use the <a href="https://www.nature.com/articles/s41586-023-06812-z">Mouse whole-brain transcriptomic cell type atlas (Yao et al. 2023)</a>. This scRNAseq dataset profiled 7 million cells (approximately 4.0 million cells passing quality control). More in detail:</p>
 <ul>
 <li><p>1.7 million single cell transcriptomes spanning the whole adult mouse brain using 10Xv2 chemistry (WMB-10Xv2)</p>
 </li>
@@ -8398,7 +8403,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The size of the combined single-cell object from AbcProjectCache is around 280GB. For this reason, the three objects have been previously downloaded, concatenated, preprocessed and subsetted to obtain 28981 cells. For your knowledge, you can find all the steps in <code>obtain_scref.py</code>.</p>
+<p>The size of the combined single-cell object from AbcProjectCache is around 280GB. For this reason, the three objects have been previously downloaded, concatenated, preprocessed and subsetted to a random 1% of the cells (28,981 cells). For your knowledge, you can find all the steps in <code>obtain_scref.py</code>.</p>
 <p>Let's read the resulting single-cell AnnData object:</p>
 </div>
 </div>
@@ -8884,7 +8889,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Do some pre-processing for SpaGE:</p>
+<p>Pre-process the single-cell data for SpaGE: remove cells with fewer than 20 detected genes, normalize to counts per million (CPM), log-transform, and keep the 10,000 highly variable genes (HVGs). The HVG step saves memory, but it also decides which genes the two datasets share: only 853 of the 1,122 panel genes remain (see below).</p>
 </div>
 </div>
 </div>
@@ -8902,13 +8907,13 @@ a.anchor-link {
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"After sc.pp.filter_cells: </span><span class="si">{</span><span class="n">adata_sc</span><span class="o">.</span><span class="n">n_obs</span><span class="si">}</span><span class="s2"> cells, </span><span class="si">{</span><span class="n">adata_sc</span><span class="o">.</span><span class="n">n_vars</span><span class="si">}</span><span class="s2"> genes"</span><span class="p">)</span>
 
 <span class="c1"># 2) Per-cell normalization to counts-per-million (CPM) and log1p</span>
-<span class="c1"># normalize_total works row-wise (per observation). target_sum=1e6 replicates your earlier scale.</span>
+<span class="c1"># normalize_total works row-wise (per observation).</span>
 <span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">normalize_total</span><span class="p">(</span><span class="n">adata_sc</span><span class="p">,</span> <span class="n">target_sum</span><span class="o">=</span><span class="mf">1e6</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># scales rows so row-sum == 1e6</span>
 <span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">adata_sc</span><span class="p">)</span>  <span class="c1"># in-place log(1 + X). Works with sparse X.</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Applied per-cell normalize_total(target_sum=1e6) + log1p."</span><span class="p">)</span>
 
 
-<span class="c1"># Optional step: memory efficiency purpose only!</span>
+<span class="c1"># Optional step to save memory. It also reduces the genes shared with the spatial data.</span>
 <span class="c1"># Compute HVGs using the Seurat flavor, which expects log-normalized data like we have now. This writes adata_sc.var['highly_variable'].</span>
 <span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">highly_variable_genes</span><span class="p">(</span><span class="n">adata_sc</span><span class="p">,</span> <span class="n">n_top_genes</span><span class="o">=</span><span class="mi">10000</span><span class="p">,</span> <span class="n">flavor</span><span class="o">=</span><span class="s1">'seurat'</span><span class="p">,</span> <span class="n">subset</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="c1"># Subset to keep only HVGs (creates a smaller AnnData)</span>
@@ -9018,7 +9023,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Let's find some brain-specific genes to predict with SpaGE</p>
+<p>Let's pick some region-specific genes to predict with SpaGE</p>
 </div>
 </div>
 </div>
@@ -9160,7 +9165,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Define the function to predict genes measured in the spatial dataset to have a ground truth and plot the measured expression next to the predicted one.</p>
+<p>Define the function to predict genes measured in the spatial dataset to have a ground truth and plot the measured expression next to the predicted one. Running it for all genes takes a while, so in the next cell we load precomputed predictions.</p>
 </div>
 </div>
 </div>
@@ -9400,8 +9405,8 @@ Number of genes measured in the sc reference only (after HVG): 9141
 <span class="sd">    </span>
 <span class="sd">    Parameters:</span>
 <span class="sd">        Gene_set (list): List of genes to visualize.</span>
-<span class="sd">        spatial_data (DataFrame): Measured expression data (columns are genes, rows are spots).</span>
-<span class="sd">        predicted_df (DataFrame): Predicted expression data (columns are genes, rows are spots).</span>
+<span class="sd">        spatial_data (DataFrame): Measured expression data (columns are genes, rows are cells).</span>
+<span class="sd">        predicted_df (DataFrame): Predicted expression data (columns are genes, rows are cells).</span>
 <span class="sd">        adata_section (AnnData): Spatial data with 'x' and 'y' coordinates.</span>
 <span class="sd">    </span>
 <span class="sd">    Returns:</span>
@@ -9599,7 +9604,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 </tr>
 <tr>
 <th>Cux2</th>
-<td>0.565140</td>
+<td>0.565139</td>
 </tr>
 <tr>
 <th>Dlx6</th>
@@ -9647,7 +9652,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Define a function to predict unmeasured genes in the spatial dataset.</p>
-<p>In this case correlations cannot be calculated as there is no ground truth available.</p>
+<p>In this case correlations cannot be calculated as there is no ground truth available. As above, we load precomputed predictions instead of running the function.</p>
 </div>
 </div>
 </div>
@@ -9706,7 +9711,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 <span class="sd">    </span>
 <span class="sd">    Parameters:</span>
 <span class="sd">        Gene_set (list): List of genes to visualize.</span>
-<span class="sd">        predicted_df (DataFrame): Predicted expression data (columns are genes, rows are spots).</span>
+<span class="sd">        predicted_df (DataFrame): Predicted expression data (columns are genes, rows are cells).</span>
 <span class="sd">        adata_section (AnnData): Spatial data with 'x' and 'y' coordinates.</span>
 <span class="sd">    </span>
 <span class="sd">    Returns:</span>
@@ -10024,25 +10029,8 @@ Use <a href="https://mouse.brain-map.org/search/index" target="_blank">this reso
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Computing-the-map-from-single-cells-to-spatial-voxels">Computing the map from single-cells to spatial voxels<a class="anchor-link" href="#Computing-the-map-from-single-cells-to-spatial-voxels">¶</a></h3><p>Having specified the training genes, we can now create the map from dissociated single-cell measurements to the spatial locations. For this, we are going to use the <code>map_cells_to_space</code> function from tangram. This function has two different modes, <code>mode='cells'</code> and <code>mode='clusters'</code>. The latter only maps averaged single-cells which makes the mapping computationally faster and more robust when mapping between specimen.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d4d4271a">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>ad_map = tg.map_cells_to_space(
-adata_sc,
-adata_section,
-mode="cells",
-density_prior="rna_count_based",
-num_epochs=500,
-device="cpu",
-)</p>
+<h3 id="Computing-the-map-from-single-cells-to-spatial-voxels">Computing the map from single-cells to spatial voxels<a class="anchor-link" href="#Computing-the-map-from-single-cells-to-spatial-voxels">¶</a></h3><p>Having specified the training genes, we can now create the map from dissociated single-cell measurements to the spatial locations. For this, we are going to use the <code>map_cells_to_space</code> function from tangram. This function has two different modes, <code>mode='cells'</code> and <code>mode='clusters'</code>. The latter only maps averaged single-cells which makes the mapping computationally faster and more robust when mapping between specimens.</p>
+<p>We use <code>mode='cells'</code>. With <code>density_prior='rna_count_based'</code>, Tangram expects each location to receive a share of the mapped cells equal to its share of all detected RNA molecules; <code>'uniform'</code> would give every location the same share.</p>
 </div>
 </div>
 </div>
@@ -10058,13 +10046,32 @@ device="cpu",
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d4d4271a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="highlight"><pre><span></span><span class="n">ad_map</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">map_cells_to_space</span><span class="p">(</span>
+    <span class="n">adata_sc</span><span class="p">,</span>
+    <span class="n">adata_section</span><span class="p">,</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"cells"</span><span class="p">,</span>
+    <span class="n">density_prior</span><span class="o">=</span><span class="s2">"rna_count_based"</span><span class="p">,</span>
+    <span class="n">num_epochs</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+    <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3c9ff6ac-225a-4c63-9f45-76a7b80660d0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Tangram’s mapping from single cell i to spatial voxel j is stored in the <code>.X</code> property of <code>ad_map</code>. Its size is the number of cells in the sc reference dataset x the number of spots in the spatial data object (28,981 x 37,068 here).
+<p>Tangram’s mapping from single cell i to spatial voxel j is stored in the <code>.X</code> property of <code>ad_map</code>. Its size is the number of cells in the sc reference dataset x the number of cells in the spatial data object (28,981 x 37,068 here).
 The meaning of the .var and .obs also changes:</p>
 <ul>
 <li>in <code>.var</code> we have the available metadata of the spatial data, adata_section</li>
@@ -10081,7 +10088,7 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Now we can <strong>project the genes present in the single-cell data to the spatial locations</strong>. This is easily achieved by multiplying the mapping matrix stored in ad_map with the original single-cell data stored in adata_sc. Tangram already provides a convenience function which takes in a mapping and the corresponding single-cell data. The result is a <strong>spatial voxel by genes matrix</strong> which technically is identical to the original spatial data adata_section but <strong>contains expression values for all genes</strong>.</p>
+<p>Now we can <strong>project the genes present in the single-cell data to the spatial locations</strong>. This is easily achieved by multiplying the mapping matrix stored in ad_map with the original single-cell data stored in adata_sc. Tangram already provides a convenience function which takes in a mapping and the corresponding single-cell data. The result is a <strong>spatial voxel by genes matrix</strong> which technically is identical to the original spatial data adata_section but <strong>contains expression values for all genes</strong> of the single-cell reference. To keep the course data small, the file we load below keeps only the 10 region-specific genes chosen above.</p>
 </div>
 </div>
 </div>
@@ -10105,7 +10112,7 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>We run <code>tg.project_genes</code> for you, let's just read the resulting AnnData object</p>
+<p>We run <code>tg.project_genes</code> for you, let's just read the resulting AnnData object. Tangram stores gene names in lower case, so we capitalize them again.</p>
 </div>
 </div>
 </div>
@@ -10260,7 +10267,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Next, we will compare the new spatial data with the original measurements.</p>
-<p>To do this we will plot the true expression and the predicted expression of the shared genes, as well as the Spearman correlation between the true and predicted expression in all the spots.</p>
+<p>To do this we will plot the true expression and the predicted expression of the shared genes, as well as the Spearman correlation between the true and predicted expression across all cells.</p>
 </div>
 </div>
 </div>
@@ -10271,7 +10278,7 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Plot the true expression from <code>adata_section</code></p>
+<p>Plot the measured expression (<code>adata_section</code>) next to the Tangram (<code>ad_ge</code>) and SpaGE predictions for the genes measured in both datasets. Tangram's preprocessing also lowercased the gene names of <code>adata_section</code>, so we capitalize them first.</p>
 </div>
 </div>
 </div>
@@ -10413,7 +10420,7 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Plot the predicted expression from <code>ad_ge</code></p>
+<p>Plot the Tangram and SpaGE predictions for the genes that are not measured in the spatial data:</p>
 </div>
 </div>
 </div>
@@ -10688,7 +10695,7 @@ The meaning of the .var and .obs also changes:</p>
 </tr>
 <tr>
 <th>Cux2</th>
-<td>0.565140</td>
+<td>0.565139</td>
 <td>0.424343</td>
 </tr>
 <tr>
@@ -10796,6 +10803,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Cell-type-deconvolution-with-cell2location">Cell type deconvolution with cell2location<a class="anchor-link" href="#Cell-type-deconvolution-with-cell2location">¶</a></h2><p><a href="https://www.nature.com/articles/s41587-021-01139-4">Cell2location maps fine-grained cell types in spatial transcriptomics (Kleshchevnikov et al. 2022)</a></p>
+<p>Cell2location is a Bayesian model that estimates how many cells of each reference cell type are present at each location of the spatial data. It is designed for data where one location can hold several cells (see <code>N_cells_per_location</code> below); here each location is a single MERFISH cell.</p>
 </div>
 </div>
 </div>
@@ -11124,7 +11132,7 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Identify the shared set of genes between spatial and single-cell</p>
+<p>Identify the shared set of genes between spatial and single-cell data.</p>
 </div>
 </div>
 </div>
@@ -11171,7 +11179,7 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Fit the reference model</strong></p>
+<p><strong>Select genes for the reference model</strong></p>
 <p>When your spatial transcriptomics dataset is whole-transcriptome: The default parameters cell_count_cutoff=5, cell_percentage_cutoff2=0.03, nonz_mean_cutoff=1.12 are a good starting point, however, you can increase the cut-off to exclude more genes. To preserve marker genes of rare cell types we recommend low cell_count_cutoff=5, however, cell_percentage_cutoff2 and nonz_mean_cutoff can be increased to select between 8k-16k genes.</p>
 <p>In this 2D histogram, orange rectangle highlights genes excluded based on the combination of number of cells expressing that gene (Y-axis) and average RNA count for cells where the gene was detected (X-axis).</p>
 <p>This step can be skipped when a limited gene panel is available.</p>
@@ -11186,7 +11194,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [54]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># fit the reference model</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># select genes for the reference model</span>
 <span class="n">selected</span> <span class="o">=</span> <span class="n">c2l</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">filtering</span><span class="o">.</span><span class="n">filter_genes</span><span class="p">(</span>
     <span class="n">adata_sc</span><span class="p">,</span> <span class="n">cell_count_cutoff</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">cell_percentage_cutoff2</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">nonz_mean_cutoff</span><span class="o">=</span><span class="mf">1.12</span>
 <span class="p">)</span>
@@ -11272,7 +11280,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Estimation of reference cell type signatures (NB regression)</strong></p>
-<p>The following two commands are computationally intensive and require a GPU. We run them for you. You can read the output from <code>stdata_deconv.h5ad</code></p>
+<p>The following steps are computationally intensive and need a GPU. We run them for you. You can read the output from <code>stdata_deconv.h5ad</code></p>
 </div>
 </div>
 </div>
@@ -11283,7 +11291,7 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The signatures are estimated from scRNA-seq data, accounting for batch effect, using a Negative binomial regression model.</p>
+<p>The signatures are estimated from the scRNA-seq data with a negative binomial regression model. The model can account for batch effects (<code>batch_key</code>), but the precomputed run did not use one, although the reference contains cells from two chemistries (10Xv2 and 10Xv3).</p>
 <p>First, prepare anndata object for the regression model:</p>
 </div>
 </div>
@@ -11297,7 +11305,7 @@ The meaning of the .var and .obs also changes:</p>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div class="highlight"><pre><span></span><span class="n">c2l</span><span class="o">.</span><span class="n">models</span><span class="o">.</span><span class="n">RegressionModel</span><span class="o">.</span><span class="n">setup_anndata</span><span class="p">(</span>
     <span class="n">adata</span><span class="o">=</span><span class="n">adata_sc</span><span class="p">,</span>
-    <span class="c1">#batch_key="Replicates", # there's no batch </span>
+    <span class="c1">#batch_key="Replicates", # not used in the precomputed run </span>
     <span class="n">labels_key</span><span class="o">=</span><span class="s2">"class"</span><span class="p">,</span> <span class="c1"># cell type = class</span>
     <span class="c1">#categorical_covariate_keys=["assay"],</span>
     <span class="n">layer</span><span class="o">=</span><span class="s2">"raw"</span><span class="p">,</span>
@@ -11343,6 +11351,7 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Then export the signatures and map them onto the spatial data. <code>N_cells_per_location</code> is the expected number of cells per location, normally estimated from histology. The precomputed run used 8, although each location here is one cell.</p>
 <div class="highlight"><pre><span></span><span class="c1"># export estimated expression in each cluster</span>
 <span class="k">if</span> <span class="s2">"means_per_cluster_mu_fg"</span> <span class="ow">in</span> <span class="n">adata_sc</span><span class="o">.</span><span class="n">varm</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
     <span class="n">inf_aver</span> <span class="o">=</span> <span class="n">adata_sc</span><span class="o">.</span><span class="n">varm</span><span class="p">[</span><span class="s2">"means_per_cluster_mu_fg"</span><span class="p">][</span>
@@ -11387,13 +11396,26 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2c7c2664-9d98-42e5-9dc7-606a314bc910">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="alert alert-block alert-warning">
+<p><strong>Question</strong>: What value of <code>N_cells_per_location</code> would you choose for this dataset, and why?</p>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0c0db0b9-dc67-4937-9515-dcf4b33597c1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Read the pre-computed AnnData object with cell2location results</p>
+<p>Read the pre-computed AnnData object with cell2location results. For each cell class, the table shows the 5% quantile (<code>q05</code>) of the posterior distribution of its abundance at each location.</p>
 </div>
 </div>
 </div>
@@ -11808,6 +11830,19 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 </div>
 </div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=95716285-f027-4ca7-95e2-466f6e01a3ff">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="alert alert-block alert-warning">
+<p><strong>Question</strong>: Where is each of the three classes most abundant? Compare the cell2location abundances with the <code>class</code> annotation already stored in <code>adata_section.obs</code>.</p>
+</div>
+</div>
+</div>
+</div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4488a9be-81ac-418e-91f4-d73c77667049">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -11832,6 +11867,17 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>120842</pre>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3b3aefe5-a171-4a03-ae8f-d46d6581399e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Summary">Summary<a class="anchor-link" href="#Summary">¶</a></h2><p>In this practical we predicted unmeasured genes with SpaGE and Tangram, compared both predictions with measured genes, and estimated cell class abundances with cell2location.</p>
 </div>
 </div>
 </div>
