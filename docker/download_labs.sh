@@ -28,8 +28,11 @@
 #   practical_0<TAB>https://zenodo.org/.../Practical0.zip?download=1
 #   practical_1<TAB>https://.../A.zip?download=1,https://.../B.zip?download=1
 # Multiple URLs are comma-separated. A trailing "#name" on a URL sets the folder
-# under data/ (default: the archive's filename stem). Point several practicals at
-# the same URL to download that (multi-GB) dataset only once and share it.
+# under data/ (default: the archive's filename stem). "#dir/name" places it at
+# exactly data/dir/name instead (a plain file is saved under that name, an
+# archive's single top folder is renamed to it), so several URLs can fill one
+# folder. Point several practicals at the same URL to download that (multi-GB)
+# dataset only once and share it.
 ###############################################################################
 
 set -euo pipefail
@@ -230,15 +233,16 @@ fetch_dataset() {
     mkdir -p "$data_dir"
     local dest
     dest="$(resolve_dataset_dir "$url" "$data_name" "$data_dir")"
+    mkdir -p "$(dirname "$dest")"
 
-    if [ -d "$dest" ]; then
-        [ -f "$dest/.source_url" ] || printf '%s' "$url" > "$dest/.source_url"
+    if [ -e "$dest" ]; then
+        [ ! -d "$dest" ] || [ -f "$dest/.source_url" ] || printf '%s' "$url" > "$dest/.source_url"
         ok "Dataset '$(basename "$dest")' already present in ${data_dir}/ — reusing it (no download for ${for_name})."
         return 0
     fi
 
     local archive_file stage
-    archive_file="$(mktemp "${TMPDIR:-/tmp}/${data_name}.XXXXXX")"
+    archive_file="$(mktemp "${TMPDIR:-/tmp}/${data_name##*/}.XXXXXX")"
     stage="$(mktemp -d "${data_dir}/.stage.XXXXXX")"   # same FS as dest -> atomic move
     log "Downloading dataset ${BOLD}${data_name}${RESET} for ${for_name} from Zenodo: ${url}"
     if ! curl -fL --progress-bar "$src" -o "$archive_file"; then
@@ -280,7 +284,13 @@ fetch_dataset() {
             fi
             ;;
         '')
-            # Not a recognized archive — keep the downloaded file as-is.
+            # Not a recognized archive — keep the downloaded file as-is, or
+            # save it as exactly data/<dir/name> when "#dir/name" was given.
+            if [[ "$data_name" == */* ]]; then
+                mv "$archive_file" "$dest"; rm -rf "$stage"
+                ok "File saved to ${dest}"
+                return 0
+            fi
             mv "$archive_file" "${stage}/${base}"
             archive_file=""
             ;;
@@ -407,7 +417,7 @@ find_dataset_dir() {
     local url="$1" data_dir="$2"
     local data_name; data_name="$(dataset_name "$url")"
     local candidate; candidate="$(resolve_dataset_dir "$url" "$data_name" "$data_dir")"
-    [ -d "$candidate" ] && printf '%s' "$candidate"
+    [ -e "$candidate" ] && printf '%s' "$candidate"
 }
 
 # Whether `url` is still needed by another practical that's still downloaded
