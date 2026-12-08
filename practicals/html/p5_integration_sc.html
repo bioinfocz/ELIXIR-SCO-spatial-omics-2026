@@ -7832,7 +7832,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gc</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">anndata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ad</span>
@@ -7850,49 +7850,6 @@ a.anchor-link {
 <span class="n">sc</span><span class="o">.</span><span class="n">set_figure_params</span><span class="p">(</span><span class="n">facecolor</span><span class="o">=</span><span class="s1">'white'</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>  <span class="c1"># White background, figure size 8x8</span>
 <span class="n">sc</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">verbosity</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># Set verbosity to show only errors (0) # errors (0), warnings (1), info (2), hints (3)</span>
 </pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7d917233-09ff-4c30-8941-30a424c4f666">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>We create an output folder in your local space to save outputs:</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=860e1d4a-b95e-4d5f-84e3-ffee578f8f87">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">folder_path</span> <span class="o">=</span> <span class="s1">'./outputs/'</span>
-<span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">folder_path</span><span class="p">):</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">folder_path</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Folder created: </span><span class="si">{</span><span class="n">folder_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Folder already exists: </span><span class="si">{</span><span class="n">folder_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Folder created: ./outputs/
-</pre>
 </div>
 </div>
 </div>
@@ -7929,7 +7886,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">adata_section</span> <span class="o">=</span> <span class="n">ad</span><span class="o">.</span><span class="n">read_h5ad</span><span class="p">(</span><span class="s2">"../data/Practical5/adata_section80.h5ad"</span><span class="p">)</span>
@@ -7978,10 +7935,10 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">adata_section</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">adata_section</span><span class="o">.</span><span class="n">obs</span>
 </pre></div>
 </div>
 </div>
@@ -7992,7 +7949,7 @@ a.anchor-link {
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[4]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[3]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8180,9 +8137,153 @@ a.anchor-link {
 <td>#3B9900</td>
 <td>#997145</td>
 </tr>
+<tr>
+<th>...</th>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<th>138771139060049685442837890240266124575</th>
+<td>Zhuang-ABCA-1.080</td>
+<td>Zhuang-ABCA-1</td>
+<td>Zhuang-ABCA-1</td>
+<td>wt/wt</td>
+<td>F</td>
+<td>5231</td>
+<td>1.083467</td>
+<td>4.908302</td>
+<td>6.757411</td>
+<td>0.999978</td>
+<td>...</td>
+<td>NaN</td>
+<td>31 OPC-Oligo</td>
+<td>327 Oligo NN</td>
+<td>1184 MOL NN_4</td>
+<td>5285 MOL NN_4</td>
+<td>#666666</td>
+<td>#03045E</td>
+<td>#99FFBC</td>
+<td>#99CAFF</td>
+<td>#5A662E</td>
+</tr>
+<tr>
+<th>293280579073114219480073630362346662120</th>
+<td>Zhuang-ABCA-1.080</td>
+<td>Zhuang-ABCA-1</td>
+<td>Zhuang-ABCA-1</td>
+<td>wt/wt</td>
+<td>F</td>
+<td>5231</td>
+<td>1.084075</td>
+<td>4.902757</td>
+<td>6.757411</td>
+<td>0.999968</td>
+<td>...</td>
+<td>NaN</td>
+<td>31 OPC-Oligo</td>
+<td>327 Oligo NN</td>
+<td>1184 MOL NN_4</td>
+<td>5285 MOL NN_4</td>
+<td>#666666</td>
+<td>#03045E</td>
+<td>#99FFBC</td>
+<td>#99CAFF</td>
+<td>#5A662E</td>
+</tr>
+<tr>
+<th>29789632307409269107735464912172084480</th>
+<td>Zhuang-ABCA-1.080</td>
+<td>Zhuang-ABCA-1</td>
+<td>Zhuang-ABCA-1</td>
+<td>wt/wt</td>
+<td>F</td>
+<td>5231</td>
+<td>0.973041</td>
+<td>4.805131</td>
+<td>6.757411</td>
+<td>0.999985</td>
+<td>...</td>
+<td>NaN</td>
+<td>31 OPC-Oligo</td>
+<td>327 Oligo NN</td>
+<td>1184 MOL NN_4</td>
+<td>5285 MOL NN_4</td>
+<td>#666666</td>
+<td>#03045E</td>
+<td>#99FFBC</td>
+<td>#99CAFF</td>
+<td>#5A662E</td>
+</tr>
+<tr>
+<th>63992048193478335418190347526482691865</th>
+<td>Zhuang-ABCA-1.080</td>
+<td>Zhuang-ABCA-1</td>
+<td>Zhuang-ABCA-1</td>
+<td>wt/wt</td>
+<td>F</td>
+<td>5231</td>
+<td>0.865662</td>
+<td>4.294161</td>
+<td>6.757411</td>
+<td>0.999959</td>
+<td>...</td>
+<td>NaN</td>
+<td>31 OPC-Oligo</td>
+<td>327 Oligo NN</td>
+<td>1184 MOL NN_4</td>
+<td>5285 MOL NN_4</td>
+<td>#666666</td>
+<td>#03045E</td>
+<td>#99FFBC</td>
+<td>#99CAFF</td>
+<td>#5A662E</td>
+</tr>
+<tr>
+<th>217820882131375786118651898970174983535</th>
+<td>Zhuang-ABCA-1.080</td>
+<td>Zhuang-ABCA-1</td>
+<td>Zhuang-ABCA-1</td>
+<td>wt/wt</td>
+<td>F</td>
+<td>5212</td>
+<td>0.841118</td>
+<td>3.895234</td>
+<td>6.757411</td>
+<td>0.954223</td>
+<td>...</td>
+<td>NaN</td>
+<td>31 OPC-Oligo</td>
+<td>327 Oligo NN</td>
+<td>1181 COP NN_1</td>
+<td>5273 COP NN_1</td>
+<td>#666666</td>
+<td>#03045E</td>
+<td>#99FFBC</td>
+<td>#609945</td>
+<td>#CC915C</td>
+</tr>
 </tbody>
 </table>
-<p>5 rows × 22 columns</p>
+<p>37068 rows × 22 columns</p>
 </div>
 </div>
 </div>
@@ -8204,7 +8305,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Add X_spatial to the right field</span>
@@ -8222,7 +8323,7 @@ a.anchor-link {
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[5]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[4]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>array([[5.87382373, 1.24637434],
        [5.0668137 , 1.21544436],
@@ -8235,35 +8336,6 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9f1f79b0-2ec5-4a6d-93a5-13b97885d6d4">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gc</span>
-
-<span class="c1"># collect garbage</span>
-<span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[6]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>12</pre>
-</div>
-</div>
-</div>
-</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=42a3d2d5-5727-45df-a641-106b5e7c4460">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8272,6 +8344,8 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Prediction-of-spatial-patterns-for-unmeasured-genes-using-scRNA-seq-data-with-SpaGE">Prediction of spatial patterns for unmeasured genes using scRNA-seq data with SpaGE<a class="anchor-link" href="#Prediction-of-spatial-patterns-for-unmeasured-genes-using-scRNA-seq-data-with-SpaGE">¶</a></h2><p><a href="https://academic.oup.com/nar/article/48/18/e107/5909530">SpaGE: Spatial Gene Enhancement using scRNA-seq (Abdelaal et al. 2020)</a></p>
+<p><strong>Why:</strong> the MERFISH section measures only 1,122 genes. SpaGE uses the scRNA-seq reference to predict genes outside the panel.</p>
+<p><strong>What we get:</strong> predicted expression of unmeasured genes in every spatial cell. By leaving out genes that were measured, we can also check how good the predictions are.</p>
 </div>
 </div>
 </div>
@@ -8291,7 +8365,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">![</span><span class="w"> </span>-d<span class="w"> </span>SpaGE<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">(</span>wget<span class="w"> </span>-qO-<span class="w"> </span>https://github.com/tabdelaal/SpaGE/archive/refs/heads/master.tar.gz<span class="w"> </span><span class="p">|</span><span class="w"> </span>tar<span class="w"> </span>xz<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>mv<span class="w"> </span>SpaGE-master<span class="w"> </span>SpaGE<span class="o">)</span>
@@ -8316,7 +8390,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -8344,7 +8418,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">st</span>
@@ -8413,7 +8487,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">adata_sc</span> <span class="o">=</span> <span class="n">ad</span><span class="o">.</span><span class="n">read_h5ad</span><span class="p">(</span><span class="s2">"../data/Practical5/sc_adata_1percent.h5ad"</span><span class="p">)</span>
@@ -8438,7 +8512,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">adata_sc</span>
@@ -8452,7 +8526,7 @@ a.anchor-link {
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[11]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[9]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>AnnData object with n_obs × n_vars = 28981 × 32285
     obs: 'cell_barcode', 'barcoded_cell_sample_label', 'library_label', 'feature_matrix_label', 'entity', 'brain_section_label', 'library_method', 'region_of_interest_acronym', 'donor_label', 'donor_genotype', 'donor_sex', 'dataset_label', 'x', 'y', 'cluster_alias'
@@ -8466,10 +8540,10 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">adata_sc</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">adata_sc</span><span class="o">.</span><span class="n">obs</span>
 </pre></div>
 </div>
 </div>
@@ -8480,7 +8554,7 @@ a.anchor-link {
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[12]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[10]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8626,8 +8700,117 @@ a.anchor-link {
 <td>-13.476950</td>
 <td>5101</td>
 </tr>
+<tr>
+<th>...</th>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<th>CGAGTTACAGCACAGA-367_B04</th>
+<td>CGAGTTACAGCACAGA</td>
+<td>367_B04</td>
+<td>L8TX_200924_01_G05</td>
+<td>WMB-10Xv3-STR</td>
+<td>cell</td>
+<td>NaN</td>
+<td>10Xv3</td>
+<td>STRd</td>
+<td>Snap25-IRES2-Cre;Ai14-544400</td>
+<td>Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt</td>
+<td>F</td>
+<td>WMB-10Xv3</td>
+<td>11.337216</td>
+<td>10.187603</td>
+<td>1092</td>
+</tr>
+<tr>
+<th>GCCCGAAGTGTTAACC-136_A01</th>
+<td>GCCCGAAGTGTTAACC</td>
+<td>136_A01</td>
+<td>L8TX_190716_01_E07</td>
+<td>WMB-10Xv3-STR</td>
+<td>cell</td>
+<td>NaN</td>
+<td>10Xv3</td>
+<td>LSX</td>
+<td>Snap25-IRES2-Cre;Ai14-471388</td>
+<td>Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt</td>
+<td>F</td>
+<td>WMB-10Xv3</td>
+<td>-10.906924</td>
+<td>11.981008</td>
+<td>5230</td>
+</tr>
+<tr>
+<th>TAGGGTTCACTCGATA-412_B07</th>
+<td>TAGGGTTCACTCGATA</td>
+<td>412_B07</td>
+<td>L8TX_201030_01_D12</td>
+<td>WMB-10Xv3-HPF</td>
+<td>cell</td>
+<td>NaN</td>
+<td>10Xv3</td>
+<td>RHP</td>
+<td>Snap25-IRES2-Cre;Ai14-550849</td>
+<td>Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt</td>
+<td>M</td>
+<td>WMB-10Xv3</td>
+<td>3.910954</td>
+<td>22.416977</td>
+<td>14939</td>
+</tr>
+<tr>
+<th>CATCGGGTCAGTTTGG-033_A01</th>
+<td>CATCGGGTCAGTTTGG</td>
+<td>033_A01</td>
+<td>L8TX_180712_01_H05</td>
+<td>WMB-10Xv2-Isocortex-4</td>
+<td>cell</td>
+<td>NaN</td>
+<td>10Xv2</td>
+<td>TEa-PERI-ECT</td>
+<td>Snap25-IRES2-Cre;Ai14-395345</td>
+<td>Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt</td>
+<td>F</td>
+<td>WMB-10Xv2</td>
+<td>11.004389</td>
+<td>16.859750</td>
+<td>649</td>
+</tr>
+<tr>
+<th>CGTGTAACATCGATTG-003_D01</th>
+<td>CGTGTAACATCGATTG</td>
+<td>003_D01</td>
+<td>L8TX_180115_01_F11</td>
+<td>WMB-10Xv2-Isocortex-3</td>
+<td>cell</td>
+<td>NaN</td>
+<td>10Xv2</td>
+<td>VIS</td>
+<td>Snap25-IRES2-Cre;Ai14-366678</td>
+<td>Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt</td>
+<td>M</td>
+<td>WMB-10Xv2</td>
+<td>18.697296</td>
+<td>-6.886807</td>
+<td>188</td>
+</tr>
 </tbody>
 </table>
+<p>28981 rows × 15 columns</p>
 </div>
 </div>
 </div>
@@ -8649,13 +8832,13 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># read </span>
 <span class="n">genes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/Practical5/gene.csv"</span><span class="p">,</span><span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
-<span class="n">genes</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+<span class="n">genes</span>
 </pre></div>
 </div>
 </div>
@@ -8666,7 +8849,7 @@ a.anchor-link {
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[13]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[11]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8735,8 +8918,51 @@ a.anchor-link {
 <td>NCBIGene:19888</td>
 <td>NaN</td>
 </tr>
+<tr>
+<th>...</th>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<th>ENSMUSG00000095523</th>
+<td>AC124606.1</td>
+<td>PRAME family member 8-like</td>
+<td>NCBIGene:100038995</td>
+<td>no expression</td>
+</tr>
+<tr>
+<th>ENSMUSG00000095475</th>
+<td>AC133095.2</td>
+<td>uncharacterized LOC545763</td>
+<td>NCBIGene:545763</td>
+<td>no expression</td>
+</tr>
+<tr>
+<th>ENSMUSG00000094855</th>
+<td>AC133095.1</td>
+<td>uncharacterized LOC620639</td>
+<td>NCBIGene:620639</td>
+<td>no expression</td>
+</tr>
+<tr>
+<th>ENSMUSG00000095019</th>
+<td>AC234645.1</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>no expression</td>
+</tr>
+<tr>
+<th>ENSMUSG00000095041</th>
+<td>AC149090.1</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
 </tbody>
 </table>
+<p>32285 rows × 4 columns</p>
 </div>
 </div>
 </div>
@@ -8747,7 +8973,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># add</span>
@@ -8762,13 +8988,13 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Reset the index to turn the current index into a column</span>
 <span class="n">adata_sc</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">adata_sc</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'gene_symbol'</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">adata_sc</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+<span class="n">adata_sc</span><span class="o">.</span><span class="n">var</span>
 </pre></div>
 </div>
 </div>
@@ -8779,7 +9005,7 @@ a.anchor-link {
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[15]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[13]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8848,36 +9074,52 @@ a.anchor-link {
 <td>NCBIGene:19888</td>
 <td>NaN</td>
 </tr>
+<tr>
+<th>...</th>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<th>AC124606.1</th>
+<td>ENSMUSG00000095523</td>
+<td>PRAME family member 8-like</td>
+<td>NCBIGene:100038995</td>
+<td>no expression</td>
+</tr>
+<tr>
+<th>AC133095.2</th>
+<td>ENSMUSG00000095475</td>
+<td>uncharacterized LOC545763</td>
+<td>NCBIGene:545763</td>
+<td>no expression</td>
+</tr>
+<tr>
+<th>AC133095.1</th>
+<td>ENSMUSG00000094855</td>
+<td>uncharacterized LOC620639</td>
+<td>NCBIGene:620639</td>
+<td>no expression</td>
+</tr>
+<tr>
+<th>AC234645.1</th>
+<td>ENSMUSG00000095019</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>no expression</td>
+</tr>
+<tr>
+<th>AC149090.1</th>
+<td>ENSMUSG00000095041</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
 </tbody>
 </table>
+<p>32285 rows × 4 columns</p>
 </div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ecb3b362-419d-462e-93e0-2c7ddeaa5da2">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># collect garbage</span>
-<span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[16]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>12</pre>
 </div>
 </div>
 </div>
@@ -8898,7 +9140,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1) Filter cells with &lt; 20 expressed genes (counts &gt; 0)</span>
@@ -8971,7 +9213,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1">## use the set intersection (&amp;)</span>
@@ -9006,7 +9248,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">normalize_total</span><span class="p">(</span><span class="n">adata_section</span><span class="p">,</span> <span class="n">target_sum</span><span class="o">=</span><span class="mi">1_000_000</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -9032,11 +9274,11 @@ Number of genes measured in the sc reference only (after HVG): 9141
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">brain_region_specific_genes</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"Bcl11b"</span><span class="p">,</span> <span class="s2">"Cux2"</span><span class="p">,</span> <span class="s2">"Fezf2"</span><span class="p">,</span> <span class="s2">"Tbr1"</span><span class="p">,</span> <span class="s2">"Satb2"</span><span class="p">,</span> <span class="c1"># isocortex</span>
+    <span class="s2">"Bcl11b"</span><span class="p">,</span> <span class="s2">"Cux2"</span><span class="p">,</span> <span class="s2">"Fezf2"</span><span class="p">,</span> <span class="s2">"Tbr1"</span><span class="p">,</span> <span class="s2">"Satb2"</span><span class="p">,</span> <span class="c1"># Isocortex</span>
     <span class="s2">"Foxp2"</span><span class="p">,</span>  <span class="c1"># Striatum specific</span>
     <span class="s2">"Penk"</span><span class="p">,</span>   <span class="c1"># Basal ganglia specific</span>
     <span class="s2">"Zic1"</span><span class="p">,</span>   <span class="c1"># Cerebellum specific</span>
@@ -9064,7 +9306,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Checking for genes from brain_region_specific_genes that are measured by spatial data</span>
@@ -9081,7 +9323,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[21]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[18]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>['Bcl11b', 'Cux2', 'Dlx6', 'Fezf2', 'Penk', 'Satb2', 'Zic1']</pre>
 </div>
@@ -9093,7 +9335,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Checking for genes from brain_region_specific_genes that are NOT measured by spatial data</span>
@@ -9110,7 +9352,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[22]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[19]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>['Foxp2', 'Hoxb2', 'Tbr1']</pre>
 </div>
@@ -9144,7 +9386,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># sc df</span>
@@ -9174,7 +9416,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">predicted_GE_LOOCV</span><span class="p">(</span><span class="n">Gene_set</span><span class="p">,</span> <span class="n">spatial_data</span><span class="p">,</span> <span class="n">RNA_data</span><span class="p">):</span>
@@ -9201,7 +9443,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">predicted_df_loocv</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/Practical5/predicted_GE_loocv_SpaGE.csv"</span><span class="p">,</span><span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
@@ -9216,7 +9458,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[25]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[22]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9391,7 +9633,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">gridspec</span>
@@ -9467,7 +9709,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">correlations</span> <span class="o">=</span> <span class="n">plot_measured_vs_predicted_spatial</span><span class="p">(</span><span class="n">overlap_genes</span><span class="p">,</span> <span class="n">spatial_data</span><span class="p">,</span> <span class="n">predicted_df_loocv</span><span class="p">,</span> <span class="n">adata_section</span><span class="p">)</span>
@@ -9540,7 +9782,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Since we have a ground truth, create a Series to store Spearman correlation results for each gene</span>
@@ -9556,7 +9798,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">correlations_spage</span>
@@ -9570,7 +9812,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[29]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[26]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9604,7 +9846,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 </tr>
 <tr>
 <th>Cux2</th>
-<td>0.565139</td>
+<td>0.565140</td>
 </tr>
 <tr>
 <th>Dlx6</th>
@@ -9661,7 +9903,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [30]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">predicted_unmeasured_GE</span><span class="p">(</span><span class="n">Gene_set</span><span class="p">,</span> <span class="n">spatial_data</span><span class="p">,</span> <span class="n">RNA_data</span><span class="p">):</span>
@@ -9688,7 +9930,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">predicted_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/Practical5/predicted_unmeasured_GE_SpaGE.csv"</span><span class="p">,</span><span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
@@ -9702,7 +9944,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [32]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_predicted_spatial</span><span class="p">(</span><span class="n">Gene_set</span><span class="p">,</span> <span class="n">predicted_df</span><span class="p">,</span> <span class="n">adata_section</span><span class="p">):</span>
@@ -9755,7 +9997,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [33]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [30]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Define the set of genes (from the non_overlap_genes list) to be predicted by SpaGE</span>
@@ -9820,7 +10062,7 @@ Use <a href="https://mouse.brain-map.org/search/index" target="_blank">this reso
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [34]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">del</span> <span class="n">RNA_data</span><span class="p">,</span> <span class="n">spatial_data</span>
@@ -9834,7 +10076,7 @@ Use <a href="https://mouse.brain-map.org/search/index" target="_blank">this reso
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [35]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [32]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># collect garbage</span>
@@ -9849,9 +10091,9 @@ Use <a href="https://mouse.brain-map.org/search/index" target="_blank">this reso
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[35]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[32]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>63370</pre>
+<pre>35200</pre>
 </div>
 </div>
 </div>
@@ -9864,6 +10106,8 @@ Use <a href="https://mouse.brain-map.org/search/index" target="_blank">this reso
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Unmeasured-gene-imputation-with-Tangram">Unmeasured gene imputation with Tangram<a class="anchor-link" href="#Unmeasured-gene-imputation-with-Tangram">¶</a></h2><p><a href="https://www.nature.com/articles/s41592-021-01264-7">Deep learning and alignment of spatially resolved single-cell transcriptomes with Tangram (Biancalani et al. 2021)</a></p>
+<p><strong>Why:</strong> a second imputation method that works differently. Instead of matching each spatial cell to its nearest single cells, Tangram learns where each single cell belongs in the section.</p>
+<p><strong>What we get:</strong> a mapping matrix (single cells × spatial cells). We use it to project reference genes into space and compare the result with SpaGE on the same genes.</p>
 </div>
 </div>
 </div>
@@ -9872,7 +10116,7 @@ Use <a href="https://mouse.brain-map.org/search/index" target="_blank">this reso
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [36]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [33]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">tangram</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tg</span>
@@ -9900,7 +10144,7 @@ Use <a href="https://mouse.brain-map.org/search/index" target="_blank">this reso
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [37]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [34]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">markers</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">adata_sc</span><span class="o">.</span><span class="n">var_names</span><span class="p">),</span> <span class="nb">set</span><span class="p">(</span><span class="n">adata_section</span><span class="o">.</span><span class="n">var_names</span><span class="p">)))</span>
@@ -9915,7 +10159,7 @@ Use <a href="https://mouse.brain-map.org/search/index" target="_blank">this reso
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[37]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[34]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>853</pre>
 </div>
@@ -9938,7 +10182,7 @@ Use <a href="https://mouse.brain-map.org/search/index" target="_blank">this reso
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [38]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [35]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">tg</span><span class="o">.</span><span class="n">pp_adatas</span><span class="p">(</span><span class="n">adata_sc</span><span class="p">,</span> <span class="n">adata_section</span><span class="p">,</span> <span class="n">genes</span><span class="o">=</span><span class="n">markers</span><span class="p">)</span> <span class="c1"># using the same single-cell reference that we used to run SpaGE</span>
@@ -9997,7 +10241,7 @@ Use <a href="https://mouse.brain-map.org/search/index" target="_blank">this reso
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [39]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [36]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">assert</span> <span class="s2">"training_genes"</span> <span class="ow">in</span> <span class="n">adata_sc</span><span class="o">.</span><span class="n">uns</span>
@@ -10121,7 +10365,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [40]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [37]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">ad_ge</span> <span class="o">=</span> <span class="n">ad</span><span class="o">.</span><span class="n">read_h5ad</span><span class="p">(</span><span class="s2">"../data/Practical5/ad_ge_filt.h5ad"</span><span class="p">)</span> 
@@ -10144,7 +10388,7 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[40]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[37]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -10287,7 +10531,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [41]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [38]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">adata_section</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">gene</span><span class="p">)</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span> <span class="k">for</span> <span class="n">gene</span> <span class="ow">in</span> <span class="n">adata_section</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">index</span><span class="p">]</span>
@@ -10301,7 +10545,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [42]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [39]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s1">'dark_background'</span><span class="p">)</span>
@@ -10429,7 +10673,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [43]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [40]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s1">'dark_background'</span><span class="p">)</span>
@@ -10518,7 +10762,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [44]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [41]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Subset the AnnData objects to include only the genes in overlap_genes</span>
@@ -10555,7 +10799,7 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[44]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[41]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -10643,7 +10887,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [45]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [42]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">all_correlations</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">correlations_spage</span><span class="p">,</span> <span class="n">tangram_correlations</span><span class="p">,</span> <span class="n">left_index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">right_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -10658,7 +10902,7 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[45]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[42]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -10695,7 +10939,7 @@ The meaning of the .var and .obs also changes:</p>
 </tr>
 <tr>
 <th>Cux2</th>
-<td>0.565139</td>
+<td>0.565140</td>
 <td>0.424343</td>
 </tr>
 <tr>
@@ -10741,43 +10985,18 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3ad5b9bb-74e1-40d6-9114-6f89aa370a97">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3ad5b9bb-74e1-40d6-9114-6f89aa370a97">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [46]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [43]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">del</span> <span class="n">ad_ge</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c11f7048-4838-404e-8a13-e45970b3b8c2">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [47]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">del</span> <span class="n">all_correlations</span><span class="p">,</span> <span class="n">correlations_spage</span><span class="p">,</span> <span class="n">tangram_correlations</span><span class="p">,</span> <span class="n">predicted_df</span><span class="p">,</span> <span class="n">ad_true</span><span class="p">,</span> <span class="n">ad_ge_predicted</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7c5ea683-eb3d-4a06-acee-39e37c88db8c">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [48]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">del</span> <span class="n">ad_ge</span><span class="p">,</span> <span class="n">all_correlations</span><span class="p">,</span> <span class="n">correlations_spage</span><span class="p">,</span> <span class="n">tangram_correlations</span><span class="p">,</span> <span class="n">predicted_df</span><span class="p">,</span> <span class="n">ad_true</span><span class="p">,</span> <span class="n">ad_ge_predicted</span>
+
+<span class="c1"># collect garbage</span>
+<span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -10788,7 +11007,7 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[48]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[43]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>47689</pre>
 </div>
@@ -10803,6 +11022,8 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Cell-type-deconvolution-with-cell2location">Cell type deconvolution with cell2location<a class="anchor-link" href="#Cell-type-deconvolution-with-cell2location">¶</a></h2><p><a href="https://www.nature.com/articles/s41587-021-01139-4">Cell2location maps fine-grained cell types in spatial transcriptomics (Kleshchevnikov et al. 2022)</a></p>
+<p><strong>Why:</strong> we now transfer cell types instead of genes.</p>
+<p><strong>What we get:</strong> an estimated number of cells of each reference class at each location, which we compare with the class labels already in the section.</p>
 <p>Cell2location is a Bayesian model that estimates how many cells of each reference cell type are present at each location of the spatial data. It is designed for data where one location can hold several cells (see <code>N_cells_per_location</code> below); here each location is a single MERFISH cell.</p>
 </div>
 </div>
@@ -10812,7 +11033,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [49]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [44]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">cell2location</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">c2l</span>
@@ -10843,7 +11064,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [50]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [45]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># reload the raw count data with the original gene names</span>
@@ -10879,7 +11100,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [51]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [46]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># read csv</span>
@@ -10891,7 +11112,7 @@ The meaning of the .var and .obs also changes:</p>
 <span class="c1"># assign metadata to adata_sc.obs (in this way metadata replaces all fields previously in obs)</span>
 <span class="n">adata_sc</span><span class="o">.</span><span class="n">obs</span> <span class="o">=</span> <span class="n">metadata</span>
 
-<span class="n">adata_sc</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+<span class="n">adata_sc</span><span class="o">.</span><span class="n">obs</span>
 </pre></div>
 </div>
 </div>
@@ -10902,7 +11123,7 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[51]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[46]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -11090,9 +11311,153 @@ The meaning of the .var and .obs also changes:</p>
 <td>23.0</td>
 <td>#FF00EF</td>
 </tr>
+<tr>
+<th>...</th>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<th>CGAGTTACAGCACAGA-367_B04</th>
+<td>CGAGTTACAGCACAGA</td>
+<td>367_B04</td>
+<td>L8TX_200924_01_G05</td>
+<td>WMB-10Xv3-STR</td>
+<td>cell</td>
+<td>NaN</td>
+<td>10Xv3</td>
+<td>STRd</td>
+<td>Snap25-IRES2-Cre;Ai14-544400</td>
+<td>Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt</td>
+<td>...</td>
+<td>061 STR D1 Gaba</td>
+<td>0267 STR D1 Gaba_3</td>
+<td>0950 STR D1 Gaba_3</td>
+<td>#FF3358</td>
+<td>#B199FF</td>
+<td>#005B66</td>
+<td>#0041CC</td>
+<td>#0F3B66</td>
+<td>18.0</td>
+<td>#4D58FF</td>
+</tr>
+<tr>
+<th>GCCCGAAGTGTTAACC-136_A01</th>
+<td>GCCCGAAGTGTTAACC</td>
+<td>136_A01</td>
+<td>L8TX_190716_01_E07</td>
+<td>WMB-10Xv3-STR</td>
+<td>cell</td>
+<td>NaN</td>
+<td>10Xv3</td>
+<td>LSX</td>
+<td>Snap25-IRES2-Cre;Ai14-471388</td>
+<td>Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt</td>
+<td>...</td>
+<td>327 Oligo NN</td>
+<td>1184 MOL NN_4</td>
+<td>5284 MOL NN_4</td>
+<td>#666666</td>
+<td>#03045E</td>
+<td>#99FFBC</td>
+<td>#99CAFF</td>
+<td>#5B2E66</td>
+<td>20.0</td>
+<td>#00FFCF</td>
+</tr>
+<tr>
+<th>TAGGGTTCACTCGATA-412_B07</th>
+<td>TAGGGTTCACTCGATA</td>
+<td>412_B07</td>
+<td>L8TX_201030_01_D12</td>
+<td>WMB-10Xv3-HPF</td>
+<td>cell</td>
+<td>NaN</td>
+<td>10Xv3</td>
+<td>RHP</td>
+<td>Snap25-IRES2-Cre;Ai14-550849</td>
+<td>Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt</td>
+<td>...</td>
+<td>319 Astro-TE NN</td>
+<td>1163 Astro-TE NN_3</td>
+<td>5225 Astro-TE NN_3</td>
+<td>#666666</td>
+<td>#594a26</td>
+<td>#3DCCB1</td>
+<td>#a8afa5</td>
+<td>#551799</td>
+<td>15.0</td>
+<td>#CCB05C</td>
+</tr>
+<tr>
+<th>CATCGGGTCAGTTTGG-033_A01</th>
+<td>CATCGGGTCAGTTTGG</td>
+<td>033_A01</td>
+<td>L8TX_180712_01_H05</td>
+<td>WMB-10Xv2-Isocortex-4</td>
+<td>cell</td>
+<td>NaN</td>
+<td>10Xv2</td>
+<td>TEa-PERI-ECT</td>
+<td>Snap25-IRES2-Cre;Ai14-395345</td>
+<td>Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt</td>
+<td>...</td>
+<td>046 Vip Gaba</td>
+<td>0173 Vip Gaba_1</td>
+<td>0623 Vip Gaba_1</td>
+<td>#FF3358</td>
+<td>#CCFF33</td>
+<td>#663D47</td>
+<td>#2E6C99</td>
+<td>#995C5E</td>
+<td>12.0</td>
+<td>#34CC1F</td>
+</tr>
+<tr>
+<th>CGTGTAACATCGATTG-003_D01</th>
+<td>CGTGTAACATCGATTG</td>
+<td>003_D01</td>
+<td>L8TX_180115_01_F11</td>
+<td>WMB-10Xv2-Isocortex-3</td>
+<td>cell</td>
+<td>NaN</td>
+<td>10Xv2</td>
+<td>VIS</td>
+<td>Snap25-IRES2-Cre;Ai14-366678</td>
+<td>Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt</td>
+<td>...</td>
+<td>006 L4/5 IT CTX Glut</td>
+<td>0028 L4/5 IT CTX Glut_6</td>
+<td>0100 L4/5 IT CTX Glut_6</td>
+<td>#2B93DF</td>
+<td>#FA0087</td>
+<td>#3DCCB7</td>
+<td>#009909</td>
+<td>#99E4FF</td>
+<td>7.0</td>
+<td>#0059CC</td>
+</tr>
 </tbody>
 </table>
-<p>5 rows × 27 columns</p>
+<p>28981 rows × 27 columns</p>
 </div>
 </div>
 </div>
@@ -11103,10 +11468,12 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [52]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [47]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">del</span> <span class="n">metadata</span>
+
+<span class="c1"># collect garbage</span>
 <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -11118,7 +11485,7 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[52]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[47]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>57713</pre>
 </div>
@@ -11141,7 +11508,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [53]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [48]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">shared_features</span> <span class="o">=</span> <span class="p">[</span><span class="n">feature</span> <span class="k">for</span> <span class="n">feature</span> <span class="ow">in</span> <span class="n">adata_section</span><span class="o">.</span><span class="n">var_names</span> <span class="k">if</span> <span class="n">feature</span> <span class="ow">in</span> <span class="n">adata_sc</span><span class="o">.</span><span class="n">var_names</span><span class="p">]</span>
@@ -11181,7 +11548,9 @@ The meaning of the .var and .obs also changes:</p>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Select genes for the reference model</strong></p>
 <p>When your spatial transcriptomics dataset is whole-transcriptome: The default parameters cell_count_cutoff=5, cell_percentage_cutoff2=0.03, nonz_mean_cutoff=1.12 are a good starting point, however, you can increase the cut-off to exclude more genes. To preserve marker genes of rare cell types we recommend low cell_count_cutoff=5, however, cell_percentage_cutoff2 and nonz_mean_cutoff can be increased to select between 8k-16k genes.</p>
-<p>In this 2D histogram, orange rectangle highlights genes excluded based on the combination of number of cells expressing that gene (Y-axis) and average RNA count for cells where the gene was detected (X-axis).</p>
+<p>In this 2D histogram, the orange areas mark genes that are excluded based on the combination of the number of cells expressing the gene (y-axis) and its average count in the cells where it was detected (x-axis). Both axes are log10.</p>
+<p>The plot may look broken, but it is not. Its axis ranges are fixed by cell2location for whole-transcriptome data: it only draws genes with an average non-zero count between 1 and 3.2 (x from 0 to 0.5) that are found in at least 10 cells. Here 287 of the 1,122 shared genes have a higher average count and 6 are found in fewer than 10 cells, so only 829 genes are drawn. With so few genes, most bins hold 0 or 1 gene, which gives the scattered look.</p>
+<p>The filter itself uses all genes. It removes 33 genes: 32 found in at most 869 cells (3% of 28,981) with an average non-zero count of at most 1.12, and 1 found in 5 or fewer cells. That leaves 1,089 genes, as shown in the plot title.</p>
 <p>This step can be skipped when a limited gene panel is available.</p>
 </div>
 </div>
@@ -11191,7 +11560,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [54]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [49]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># select genes for the reference model</span>
@@ -11223,7 +11592,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [55]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [50]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The spatial AnnData object has </span><span class="si">{</span><span class="n">adata_section</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> obs and </span><span class="si">{</span><span class="n">adata_section</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> features."</span><span class="p">)</span>
@@ -11250,7 +11619,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [56]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [51]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The single-cell AnnData object has </span><span class="si">{</span><span class="n">adata_sc</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> obs and </span><span class="si">{</span><span class="n">adata_sc</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> features."</span><span class="p">)</span>
@@ -11424,7 +11793,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [57]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [52]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">adata_deconv</span> <span class="o">=</span> <span class="n">ad</span><span class="o">.</span><span class="n">read_h5ad</span><span class="p">(</span><span class="s2">"../data/Practical5/stdata_deconv.h5ad"</span><span class="p">)</span>
@@ -11438,7 +11807,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [58]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [53]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1">### cell2location result</span>
@@ -11453,7 +11822,7 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[58]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[53]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -11809,7 +12178,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [59]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [54]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">sc</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">spatial</span><span class="p">(</span><span class="n">adata_deconv</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s1">'01 IT-ET Glut'</span><span class="p">,</span><span class="s1">'04 DG-IMN Glut'</span><span class="p">,</span><span class="s1">'30 Astro-Epen'</span><span class="p">],</span><span class="n">spot_size</span><span class="o">=</span><span class="mf">0.04</span><span class="p">)</span>
@@ -11848,7 +12217,7 @@ The meaning of the .var and .obs also changes:</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [60]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [55]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># collect garbage</span>
@@ -11863,7 +12232,7 @@ The meaning of the .var and .obs also changes:</p>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[60]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[55]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>120842</pre>
 </div>
