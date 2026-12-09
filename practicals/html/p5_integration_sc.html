@@ -7836,7 +7836,8 @@ a.anchor-link {
 
 <span class="c1"># Limit each notebook to 6 CPU threads; must run before numpy/scanpy/torch etc. are imported</span>
 <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"OMP_NUM_THREADS"</span><span class="p">,</span> <span class="s2">"OPENBLAS_NUM_THREADS"</span><span class="p">,</span> <span class="s2">"MKL_NUM_THREADS"</span><span class="p">,</span> <span class="s2">"NUMBA_NUM_THREADS"</span><span class="p">,</span>
-            <span class="s2">"POLARS_MAX_THREADS"</span><span class="p">,</span> <span class="s2">"LOKY_MAX_CPU_COUNT"</span><span class="p">,</span> <span class="s2">"DASK_NUM_WORKERS"</span><span class="p">):</span>
+            <span class="s2">"POLARS_MAX_THREADS"</span><span class="p">,</span> <span class="s2">"LOKY_MAX_CPU_COUNT"</span><span class="p">,</span> <span class="s2">"DASK_NUM_WORKERS"</span><span class="p">,</span>
+            <span class="s2">"TIFFFILE_NUM_THREADS"</span><span class="p">,</span> <span class="s2">"TIFFFILE_NUM_IOTHREADS"</span><span class="p">):</span>
     <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">var</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"6"</span>
 </pre></div>
 </div>
@@ -9865,7 +9866,7 @@ Number of genes measured in the sc reference only (after HVG): 9141
 </tr>
 <tr>
 <th>Cux2</th>
-<td>0.565140</td>
+<td>0.565139</td>
 </tr>
 <tr>
 <th>Dlx6</th>
@@ -10112,7 +10113,7 @@ Use <a href="https://mouse.brain-map.org/search/index" target="_blank">this reso
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[33]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>49159</pre>
+<pre>35200</pre>
 </div>
 </div>
 </div>
@@ -10958,7 +10959,7 @@ The meaning of the .var and .obs also changes:</p>
 </tr>
 <tr>
 <th>Cux2</th>
-<td>0.565140</td>
+<td>0.565139</td>
 <td>0.424343</td>
 </tr>
 <tr>
