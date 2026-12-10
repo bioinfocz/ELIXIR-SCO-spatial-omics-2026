@@ -69,20 +69,14 @@ Jágr’s Hall, Institute of Molecular Genetics of the Czech Academy of Sciences
 
 This course is largely based on courses developed by the [Swiss Institute of Bioinformatics](https://elixir-europe-training.github.io/ELIXIR-SCO-spatial-omics/) and [NBIS/SciLifeLab](https://elixir-europe-training.github.io/ELIXIR-SCO-spatial-omics-2026/) in collaboration with the [ELIXIR Single-Cell Omics community](https://elixir-europe.org/communities/single-cell-omics).
 
-<!-- LOGOS (hidden for now). To show them: put the 7 files in assets/logos/, fix the file names below, then delete THIS line and the LAST line of the block.
-::: {layout-ncol=7 layout-valign="center"}
-![](assets/logos/logo1.png){fig-alt="Logo 1"}
+::: {layout-ncol=4 layout-valign="center"}
+![](assets/logos/logo_img.png){fig-alt="Logo 1"}
 
-![](assets/logos/logo2.png){fig-alt="Logo 2"}
+![](assets/logos/logo_elixir.png){fig-alt="Logo 2"}
 
-![](assets/logos/logo3.png){fig-alt="Logo 3"}
+![](assets/logos/logo_nicr.png){fig-alt="Logo 3"}
 
-![](assets/logos/logo4.png){fig-alt="Logo 4"}
+![](assets/logos/logo_nicr2.png){fig-alt="Logo 4"}
 
-![](assets/logos/logo5.png){fig-alt="Logo 5"}
-
-![](assets/logos/logo6.png){fig-alt="Logo 6"}
-
-![](assets/logos/logo7.png){fig-alt="Logo 7"}
 :::
--->
+
