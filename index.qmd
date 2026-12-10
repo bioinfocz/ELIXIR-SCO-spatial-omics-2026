@@ -1,106 +1,88 @@
 ---
 title: "Spatial Omics Data Analysis"
+subtitle: "December 14–17, 2026 · Prague, Czech Republic"
 ---
 
 <img src="https://raw.githubusercontent.com/sib-swiss/images-training/main/SPODA/ELIXIR/SCObanner.png" alt="SCO banner" style="width:500px;"/>
 
-## Overview
+## About
 
-This course delves into the cutting-edge field of Spatial Omics, focusing on Spatially-Resolved Transcriptomics (SRT) technology which provides unprecedented insights into the spatial organization of gene expression within tissues. The rapid and recent advances in SRT technology are transforming our understanding of biological systems, and this course is designed to equip researchers with the tools to harness the power of SRT, adding significant value to biological knowledge and opening new avenues for scientific discovery.
+This course provides an introduction to the rapidly evolving field of spatial omics, with a focus on spatially resolved transcriptomics (SRT) and its applications in understanding tissue organization and cellular interactions. By preserving spatial information about gene expression, SRT technologies offer new opportunities to investigate tissue complexity and uncover biological insights that cannot be captured by conventional transcriptomic approaches alone.
 
-Participants will explore both imaging-based and sequencing-based SRT technologies, learning to navigate the entire workflow of SRT data analysis. The course covers essential topics such as pre-processing techniques for data cleaning, normalization, and quality control, methods for identifying and characterizing spatial domains within tissues, strategies for integrating SRT data with single-cell RNA sequencing data, and statistical approaches to analyze spatial patterns and relationships. Additionally, participants will investigate interactions between cells within their spatial context. By the end of this course, participants will be equipped with the knowledge and skills to construct a complete workflow for SRT data analysis, from raw data to meaningful biological insights. The course combines lectures with practical sessions, ensuring a balanced approach to theory and hands-on experience. 
+Participants will explore both imaging-based and sequencing-based SRT technologies and learn how to analyze spatial transcriptomics data using a range of computational approaches. The course covers key steps in the analysis workflow, including data preprocessing, quality control (QC), normalization, spatial domain identification and characterization, integration with single-cell RNA sequencing data, and the statistical analysis of spatial patterns. Participants will also learn approaches for investigating cell–cell interactions in their spatial context.
 
-## Venue and time
-
-This course will take place at Biomedicinskt Centrum in Uppsala, Sweden, 6-9 of October 2026. The course will be held 9:00-17:00 each day except Friday the 9th when we end at 13:00. Find a detailed schedule [here](schedule.qmd). For more information about the venue and travel, please see [Travel Info](travel.qmd). 
-
-Lunch and coffee-break snacks are provided each day. All participants are invited to the social dinner, organized on 6 October 2026. 
+The course combines lectures with hands-on practical sessions, providing both the theoretical background and practical skills needed to develop a comprehensive SRT data analysis workflow, from raw data processing to biological interpretation.
 
 ## Audience
 
-This 3.5-day course is addressed to PhD students, postdocs, and researchers who are involved (or will be in the near future) in projects including spatially-resolved transcriptomics data, and want to acquire the skills to get started with spatial data analysis. 
+This 3.5-day course is intended for PhD students, postdocs, and researchers who are working (or will soon be working) on projects involving spatially resolved transcriptomics data and want to acquire the skills needed to get started with spatial data analysis.
 
-## Learning outcomes 
-At the end of the course, the participants will be able to:
+## Topics covered
 
-* Identify and recall key concepts and terminology related to imaging- and sequencing-based SRT technologies. 
-* Assess and evaluate quality of SRT data.
-* Perform standard SRT data analysis, including data cleaning, normalization, quality control.
+* Imaging-based (Xenium In Situ) and sequencing-based (Visium HD) spatial data acquisition
+* Data preprocessing: segmentation, QC, filtering, normalization, cell annotation
+* Cell segmentation-based and segmentation-free analyses
+* SRT and single-cell data integration
+* Spatial statistics; domains and niches
+* Cell–cell interactions
+
+## Learning outcomes
+
+At the end of the course, participants will be able to:
+
+* Identify and recall key concepts and terminology related to imaging- and sequencing-based SRT technologies.
+* Assess the quality of SRT data.
+* Perform standard SRT data analysis, including data cleaning, normalization, and QC.
 * Examine and interpret spatial patterns and relationships within SRT data using statistical and machine learning approaches.
 * Construct a comprehensive workflow for SRT data analysis, from raw data to meaningful biological insights.
 
-## Prerequisites
+## Prerequisites and practical information
 
-### Knowledge / competencies
+* Participants should be proficient in Python for basic data analysis (as covered, e.g., in [Python basics](https://www.elixir-czech.cz/events/python-basics-05-2026)).
+* Participants should be familiar with next-generation sequencing (NGS) technologies and have experience analyzing (single-cell) transcriptomic data.
+* Participants should also have a basic understanding of working with command-line tools on Unix-based systems.
+* Participants are encouraged to bring their own laptops. Software requirements will be communicated to all participants upon registration. If needed, desktop workstations will be provided.
+* Coffee breaks will be provided during the workshop, featuring small snacks, fresh fruits, coffee, tea, and soft drinks. Please note that lunches are not included in the workshop. Participants are welcome to dine at the local canteen at their own expense.
 
-Participants should be proficient in Python and R, for basic data analysis. 
+## Dates
 
-Participants should be familiar with NGS technologies, have experience with analyzing (spatial/single-cell) transcriptomics data as well as basic knowledge of machine learning.
+December 14–17, 2026. See the detailed [Schedule](schedule.qmd).
 
-Participants should also have a basic understanding of working with command line tools on Unix-based systems. You can test your skills with Unix with the quiz <a href="https://docs.google.com/forms/d/e/1FAIpQLSd2BEWeOKLbIRGBT_aDEGPce1FOaVYBbhBiaqcaHoBKNB27MQ/viewform?usp=sf_link">here</a>. If you do not feel comfortable with UNIX commands, please take our <a href="https://edu.sib.swiss/pluginfile.php/2878/mod_resource/content/4/couselab-html/content.html" target="”_blank”">Unix fundamentals</a> e-learning module.
+## Venue
 
+Jágr’s Hall, Institute of Molecular Genetics of the Czech Academy of Sciences, Vídeňská 1083, Prague 4
 
-### Technical
+## Maximum capacity
 
-Participants are required to bring your own laptop. 
+25 participants
 
-We will be mainly working on the [Scilifelab Serve](https://serve.scilifelab.se/) system. All participants will be granted access to a personal workspace to be used during the course. 
+## Instructors (in alphabetical order)
 
+* Michal Kolář ([IMG](https://www.img.cas.cz/))
+* Jan Kubovčiak ([IMG](https://www.img.cas.cz/))
+* Vojtěch Melichar ([IMG](https://www.img.cas.cz/))
+* Jiří Netušil ([IMG](https://www.img.cas.cz/))
+* Lucie Pfeiferová ([IMG](https://www.img.cas.cz/))
+* Zuzana Ševčovičová ([IMG](https://www.img.cas.cz/))
 
-## Application
+## Attribution
 
-The [application form](https://docs.google.com/forms/d/e/1FAIpQLSfuCK9vRDuvmvl3REqMdPiFf1RtLLBIQRa87uYJEbgB8XGPBw/viewform) will be open from 24 April to 29 May.
+This course is largely based on courses developed by the [Swiss Institute of Bioinformatics](https://elixir-europe-training.github.io/ELIXIR-SCO-spatial-omics/) and [NBIS/SciLifeLab](https://elixir-europe-training.github.io/ELIXIR-SCO-spatial-omics-2026/) in collaboration with the [ELIXIR Single-Cell Omics community](https://elixir-europe.org/communities/single-cell-omics).
 
-Once the application is closed we will not accept additional students. However we will make all material for the course freely available so that you can study the material on your owm if you missed the deadline.
+<!-- LOGOS (hidden for now). To show them: put the 7 files in assets/logos/, fix the file names below, then delete THIS line and the LAST line of the block.
+::: {layout-ncol=7 layout-valign="center"}
+![](assets/logos/logo1.png){fig-alt="Logo 1"}
 
+![](assets/logos/logo2.png){fig-alt="Logo 2"}
 
-## Course fee
+![](assets/logos/logo3.png){fig-alt="Logo 3"}
 
-The course fee is 150€. Lunch, coffee breaks and one social dinner are included. Applicants must supply a valid invoicing address in the application form. Please note that NBIS **cannot** invoice individuals.
+![](assets/logos/logo4.png){fig-alt="Logo 4"}
 
-## The trainers
+![](assets/logos/logo5.png){fig-alt="Logo 5"}
 
-The course will feature the following lecturers and trainers:
+![](assets/logos/logo6.png){fig-alt="Logo 6"}
 
-* Christophe Avenel (Uppsala University, NBIS, Scilifelab, SE)
-* Åsa Björklund (Chalmers University of Technology, NBIS, Scilifelab, SE)
-* Peiying Cai (University of Zurich / Swiss Institute of Bioinformatics, CH)
-* Francesca Drummer (Helmholtz Zentrum München, DE)
-* Stefan Ebmeyer (Chalmers University of Technology, NBIS, Scilifelab, SE)
-* Jennifer Fransson (Uppsala University, NBIS, Scilifelab, SE)
-* Naveed Ishaque (Berlin Institute of Health (BIH), DE)
-* Ahmed Mahfouz (Leiden University Medical Center (LUMC), NL)
-* Benedetta Manzato (Leiden University Medical Center (LUMC), NL)
-* Sergiu Netotea (Chalmers University of Technology, NBIS, Scilifelab, SE)
-* Lucie Pfeiferova (Czech Academy of Sciences, CZ)
-* Aditya Singh (Gothenburg University, NBIS, Scilifelab, SE)
-* Suganya Sivagurunathan (Uppsala University, NBIS, Scilifelab, SE)
-* Leslie Solorzano  (Uppsala University, NBIS, Scilifelab, SE)
-* Emma Vonk (Leiden University Medical Center (LUMC), NL)
-* Jonas Windhager (Uppsala University, NBIS, Scilifelab, SE)
-
-
-## Course organizers
-
-This is an international course hosted by NBIS (National Bioinformatics Infrastructure Sweden, ELIXIR-SE) in collaboration with the [ELIXIR Single-Cell Omics community](https://elixir-europe.org/communities/single-cell-omics), and trainers’ own institutions and affiliations to ELIXIR nodes (KU Leuven, Helmholtz Zentrum München, SIB, BIH, LUMC, CAS).
-
-Course organizers:  
-
-* Ahmed Mahfouz, Leiden University Medical Center (LUMC), ELIXIR - Netherlands
-* Åsa Björklund, Chalmers University of Technology, NBIS, Scilifelab, ELIXIR - Sweden
-* Christophe Avenel, Uppsala University, NBIS, Scilifelab, ELIXIR - Sweden
-* Jennifer Fransson, Uppsala University, NBIS, Scilifelab, ELIXIR - Sweden
-* Eija Korpelainen, CSC, ELIXIR - Finland
-
-Contact: edu.spatial [at] nbis.se
-
-
-## Additional information
-
-We will recommend 0.75 ECTS credits for this course.
-
-Course organizers and trainers abide by the [ELIXIR Code of Conduct](https://elixir-europe.org/events/code-of-conduct). Participants are also required to abide by the same code.
-
-<img src="https://raw.githubusercontent.com/sib-swiss/images-training/main/SPODA/ELIXIR/ELIXIR1.png" alt="ElLIXIR logo" style="height: 210px; width:300px;"/>
-
-<!--<img src="https://raw.githubusercontent.com/sib-swiss/images-training/main/SPODA/ELIXIR/ELIXIR1.png" alt="ElLIXIR logo"/> -->
+![](assets/logos/logo7.png){fig-alt="Logo 7"}
+:::
+-->

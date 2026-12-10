@@ -21,18 +21,8 @@ website:
         text: Home
       - href: schedule.qmd
         text: Schedule
-      - href: practicals.qmd
-        text: Practicals
-      - href: presentations.qmd
-        text: Presentations
-      - href: travel.qmd
-        text: Travel Info
-      # - text: "practicals"
-      #   menu:
-      #     - href: day_1/practical_1/workdir/imaging_based_data_analysis.ipynb
-      #       text: "Practical 1:  Imaging-based data analysis"
-      #     - href: day_2/practical_3/workdir/practical_3.ipynb
-      #       text: "Practical 3: Integration with scRNA-seq"
+      - href: info.qmd
+        text: Info
     right:
       - icon: github
         href: https://github.com/bioinfocz/ELIXIR-SCO-spatial-omics-2026/
