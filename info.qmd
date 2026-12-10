@@ -1,0 +1,24 @@
+---
+title: "Info"
+---
+
+## Course materials
+
+All course materials are available in the course [GitHub repository](https://github.com/bioinfocz/ELIXIR-SCO-spatial-omics-2026):
+
+* **Presentations** (lecture slides): [`presentations/`](https://github.com/bioinfocz/ELIXIR-SCO-spatial-omics-2026/tree/main/presentations)
+* **Practicals** (notebooks and files for the hands-on sessions): [`practicals/`](https://github.com/bioinfocz/ELIXIR-SCO-spatial-omics-2026/tree/main/practicals)
+
+## Access to your computer
+
+During the course, each participant works on their own virtual machine.
+
+The table below lists, for each participant, the **link** to log in to the virtual machine and the **password**:
+
+👉 **[Participant computers – Google Sheet](https://docs.google.com/spreadsheets/)** *(link will be added before the course)*
+
+1. Find your name in the table.
+2. Open the link in your row in a web browser.
+3. Log in with the password from your row.
+
+If you have any trouble logging in, please ask one of the instructors.

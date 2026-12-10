@@ -1,5 +1,0 @@
----
-title: "Presentations"
----
-
-The slides for each presentation will be made available [here](https://github.com/elixir-europe-training/ELIXIR-SCO-spatial-omics-2026/tree/main/presentations).
