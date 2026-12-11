@@ -14,8 +14,10 @@
 body{margin:0}
 a{color:#0089cf}a:hover{color:#006ba1}
 input[type=range]{accent-color:#0089cf}
-td,th{padding:8px 12px;text-align:right;border-bottom:1px solid #dedede}
-th{font-weight:600;color:#525252;font-size:15px}
+.kr{display:grid;grid-template-columns:2fr 1fr 1fr 1fr}
+.kr>div{padding:8px 12px;text-align:right;border-bottom:1px solid #dedede}
+.kr>div:first-child{text-align:left}
+.kh>div{font-weight:600;color:#525252;font-size:15px}
 </style>
 </helmet>
 <div style="width:1280px;height:720px;box-sizing:border-box;position:relative;overflow:hidden;background:#ffffff;font-family:'Barlow Semi Condensed',sans-serif;color:#000000">
@@ -34,12 +36,13 @@ th{font-weight:600;color:#525252;font-size:15px}
   </div>
   <div style="position:absolute;left:64px;top:146px;width:600px;display:flex;flex-direction:column;gap:12px">
     <div style="font-size:19px;line-height:1.4;color:#333333">Tbr1 is not on the MERFISH panel. The 5 most similar reference cells (in the aligned space) have measured it:</div>
-    <table style="border-collapse:collapse;font-size:20px">
-      <tr><th style="text-align:left">reference cell</th><th>similarity</th><th>Tbr1</th><th>used?</th></tr>
+    <!-- div grid, not <table>: a browser moves <sc-for> out of a <table> while parsing, and from file:// the runtime cannot re-read the raw source to undo that -->
+    <div style="font-size:20px">
+      <div class="kr kh"><div>reference cell</div><div>similarity</div><div>Tbr1</div><div>used?</div></div>
       <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
-        <tr style="background:{{r.bg}}"><td style="text-align:left">{{r.name}}</td><td>{{r.sim}}</td><td>{{r.val}}</td><td style="color:{{r.col}};font-weight:600">{{r.used}}</td></tr>
+        <div class="kr" style="background:{{r.bg}}"><div>{{r.name}}</div><div>{{r.sim}}</div><div>{{r.val}}</div><div style="color:{{r.col}};font-weight:600">{{r.used}}</div></div>
       </sc-for>
-    </table>
+    </div>
     <label style="display:flex;flex-direction:column;gap:6px;font-size:18px;margin-top:6px">
       <span>use the k = <b style="font-size:24px;color:#006ba1">{{k}}</b> nearest neighbours</span>
       <input type="range" min="1" max="5" step="1" value="{{k}}" onChange="{{onK}}" style="width:100%;height:28px">

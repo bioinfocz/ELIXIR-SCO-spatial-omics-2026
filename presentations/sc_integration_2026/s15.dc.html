@@ -72,9 +72,9 @@ a{color:#0089cf}a:hover{color:#006ba1}
   </div>
   <div style="position:absolute;left:64px;top:372px;width:580px;display:flex;flex-direction:column;gap:9px">
     <div style="font-size:21px;font-weight:700">What Tangram maximises (Practical 5 settings)</div>
-    <div style="font-size:17px;line-height:1.35;color:#333333"><b style="color:#006ba1">1 · Gene by gene (main term):</b> for each shared gene, compare its predicted and measured pattern across locations with the cosine similarity (right); average over genes.</div>
+    <div style="font-size:17px;line-height:1.35;color:#333333"><b style="color:#006ba1">1 · Gene by gene (main term):</b> for each shared gene, compare its predicted and measured pattern across locations using the cosine similarity (right); average over genes.</div>
     <div style="font-size:17px;line-height:1.35;color:#333333"><b style="color:#006ba1">2 · Density:</b> cells placed at a location should follow the RNA measured there (<code style="font-family:inherit">density_prior="rna_count_based"</code>); the mismatch (KL divergence) is subtracted.</div>
-    <div style="font-size:17px;line-height:1.35;color:#525252"><b>3 · Location by location:</b> the same score per location. Off by default.</div>
+    <div style="font-size:17px;line-height:1.35;color:#525252"><b>3 · Location by location:</b> for each location, compare its predicted and measured expression across the shared genes. Off by default (λ_g2 = 0).</div>
     <div style="font-size:17px;line-height:1.35;color:#333333">Start from a random M and improve it step by step (gradient descent; 500 rounds in the practical).</div>
   </div>
   <div style="position:absolute;left:676px;top:372px;width:540px;display:flex;flex-direction:column;gap:6px">
