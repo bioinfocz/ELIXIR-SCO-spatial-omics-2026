@@ -69,14 +69,12 @@ Jágr’s Hall, Institute of Molecular Genetics of the Czech Academy of Sciences
 
 This course is largely based on courses developed by the [Swiss Institute of Bioinformatics](https://elixir-europe-training.github.io/ELIXIR-SCO-spatial-omics/) and [NBIS/SciLifeLab](https://elixir-europe-training.github.io/ELIXIR-SCO-spatial-omics-2026/) in collaboration with the [ELIXIR Single-Cell Omics community](https://elixir-europe.org/communities/single-cell-omics).
 
-::: {layout-ncol=4 layout-valign="center"}
-![](assets/logos/logo_img.png){fig-alt="Logo 1"}
+::: {layout="[[1,1,1],[1]]" layout-valign="center"}
+![](assets/logos/logo_img.png){fig-alt="IMG logo"}
 
-![](assets/logos/logo_elixir.png){fig-alt="Logo 2"}
+![](assets/logos/logo_elixir.png){fig-alt="ELIXIR logo"}
 
-![](assets/logos/logo_nicr.png){fig-alt="Logo 3"}
+![](assets/logos/logo_nicr.png){fig-alt="NICR logo"}
 
-![](assets/logos/logo_nicr2.png){fig-alt="Logo 4"}
-
+![](assets/logos/logo_nicr2.png){fig-alt="NICR partner logos"}
 :::
-

@@ -3,20 +3,21 @@ title: "Schedule"
 ---
 
 *Venue: Jágr’s Hall, Institute of Molecular Genetics of the Czech Academy of Sciences, Vídeňská 1083, Prague 4. Lunch is not included; participants are welcome to use the local canteen at their own expense.*
+*Practical numbers match the folders in the [`practicals/`](https://github.com/bioinfocz/ELIXIR-SCO-spatial-omics-2026/tree/main/practicals) directory on GitHub (Practicals 6 and 7 are not part of this course).*
 
 ## Day 1 – Monday, December 14
 
 | Time          | Topic                                                  |
 |---------------|--------------------------------------------------------|
-| 09:00 – 09:15 | Welcome coffee                                         |
+| 09:00 – 09:15 | Wake-up coffee                                         |
 | 09:15 – 09:30 | Course introduction                                    |
 | 09:30 – 10:15 | Lecture: Overview of SRT technologies                  |
 | 10:15 – 10:30 | Break                                                  |
 | 10:30 – 11:15 | Lecture: SRT data formats and cell segmentation        |
 | 11:15 – 11:30 | Introduction to practicals                             |
-| 11:30 – 12:15 | Practical 1: SRT data formats                          |
+| 11:30 – 12:15 | Practical 0: SRT data formats                          |
 | 12:15 – 13:15 | Break                                                  |
-| 13:15 – 15:00 | Practical 2: Cell segmentation                         |
+| 13:15 – 15:00 | Practical 1: Cell segmentation                         |
 | 15:00 – 16:30 | (Optional) SRT laboratory visit                        |
 : {tbl-colwidths="[25,75]"}
 
@@ -26,15 +27,15 @@ title: "Schedule"
 |---------------|------------------------------------------------------------------|
 | 09:00 – 09:15 | Welcome coffee                                                   |
 | 09:15 – 10:00 | Lecture: Imaging-based SRT data analysis and QC                  |
-| 10:00 – 10:30 | Practical 3: Imaging-based SRT data analysis and QC              |
+| 10:00 – 10:30 | Practical 2: Imaging-based SRT data analysis and QC              |
 | 10:30 – 10:45 | Break                                                            |
-| 10:45 – 11:30 | Practical 3 continued: Imaging-based SRT data analysis and QC    |
+| 10:45 – 11:30 | Practical 2 continued: Imaging-based SRT data analysis and QC    |
 | 11:30 – 12:15 | Lecture: Segmentation-free analysis of SRT data                  |
 | 12:15 – 13:15 | Break                                                            |
-| 13:15 – 14:45 | Practical 4: Segmentation-free analysis of SRT data              |
+| 13:15 – 14:45 | Practical 3: Segmentation-free analysis of SRT data              |
 | 14:45 – 15:30 | Lecture: Sequencing-based SRT data analysis and QC               |
 | 15:30 – 15:45 | Break                                                            |
-| 15:45 – 17:15 | Practical 5: Sequencing-based SRT data analysis and QC           |
+| 15:45 – 17:15 | Practical 4: Sequencing-based SRT data analysis and QC           |
 : {tbl-colwidths="[25,75]"}
 
 ## Day 3 – Wednesday, December 16
@@ -43,13 +44,13 @@ title: "Schedule"
 |---------------|------------------------------------------------------------------|
 | 09:00 – 09:15 | Welcome coffee                                                   |
 | 09:15 – 10:00 | Lecture: SRT and single-cell data integration                    |
-| 10:00 – 10:30 | Practical 6: SRT and single-cell data integration                |
+| 10:00 – 10:30 | Practical 5: SRT and single-cell data integration                |
 | 10:30 – 10:45 | Break                                                            |
-| 10:45 – 11:30 | Practical 6 continued: SRT and single-cell data integration      |
+| 10:45 – 11:30 | Practical 5 continued: SRT and single-cell data integration      |
 | 11:30 – 12:15 | Lecture: Spatial statistics                                      |
 | 12:15 – 13:15 | Break and group photo                                            |
 | 13:15 – 14:00 | Lecture: Spatially aware clustering                              |
-| 14:00 – 16:30 | Practical 7: Domain identification and niche reconstruction      |
+| 14:00 – 16:30 | Practical 8: Domain identification and niche reconstruction      |
 : {tbl-colwidths="[25,75]"}
 
 ## Day 4 – Thursday, December 17
@@ -59,6 +60,6 @@ title: "Schedule"
 | 09:00 – 09:15 | Welcome coffee                                                   |
 | 09:15 – 10:00 | Lecture: Cell–cell interactions                                  |
 | 10:00 – 10:15 | Break                                                            |
-| 10:15 – 11:45 | Practical 8: Cell–cell interactions                              |
+| 10:15 – 11:45 | Practical 9: Cell–cell interactions                              |
 | 11:45 – 12:00 | Course wrap-up                                                   |
 : {tbl-colwidths="[25,75]"}
