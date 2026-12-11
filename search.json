@@ -4,35 +4,35 @@
     "href": "schedule.html",
     "title": "Schedule",
     "section": "",
-    "text": "Venue: Jágr’s Hall, Institute of Molecular Genetics of the Czech Academy of Sciences, Vídeňská 1083, Prague 4. Lunch is not included; participants are welcome to use the local canteen at their own expense."
+    "text": "Venue: Jágr’s Hall, Institute of Molecular Genetics of the Czech Academy of Sciences, Vídeňská 1083, Prague 4. Lunch is not included; participants are welcome to use the local canteen at their own expense. Practical numbers match the folders in the practicals/ directory on GitHub (Practicals 6 and 7 are not part of this course)."
   },
   {
     "objectID": "schedule.html#day-1-monday-december-14",
     "href": "schedule.html#day-1-monday-december-14",
     "title": "Schedule",
     "section": "Day 1 – Monday, December 14",
-    "text": "Day 1 – Monday, December 14\n\n\n\n\n\n\n\nTime\nTopic\n\n\n\n\n09:00 – 09:15\nWelcome coffee\n\n\n09:15 – 09:30\nCourse introduction\n\n\n09:30 – 10:15\nLecture: Overview of SRT technologies\n\n\n10:15 – 10:30\nBreak\n\n\n10:30 – 11:15\nLecture: SRT data formats and cell segmentation\n\n\n11:15 – 11:30\nIntroduction to practicals\n\n\n11:30 – 12:15\nPractical 1: SRT data formats\n\n\n12:15 – 13:15\nBreak\n\n\n13:15 – 15:00\nPractical 2: Cell segmentation\n\n\n15:00 – 16:30\n(Optional) SRT laboratory visit"
+    "text": "Day 1 – Monday, December 14\n\n\n\n\n\n\n\nTime\nTopic\n\n\n\n\n09:00 – 09:15\nWake-up coffee\n\n\n09:15 – 09:30\nCourse introduction\n\n\n09:30 – 10:15\nLecture: Overview of SRT technologies\n\n\n10:15 – 10:30\nBreak\n\n\n10:30 – 11:15\nLecture: SRT data formats and cell segmentation\n\n\n11:15 – 11:30\nIntroduction to practicals\n\n\n11:30 – 12:15\nPractical 0: SRT data formats\n\n\n12:15 – 13:15\nBreak\n\n\n13:15 – 15:00\nPractical 1: Cell segmentation\n\n\n15:00 – 16:30\n(Optional) SRT laboratory visit"
   },
   {
     "objectID": "schedule.html#day-2-tuesday-december-15",
     "href": "schedule.html#day-2-tuesday-december-15",
     "title": "Schedule",
     "section": "Day 2 – Tuesday, December 15",
-    "text": "Day 2 – Tuesday, December 15\n\n\n\n\n\n\n\nTime\nTopic\n\n\n\n\n09:00 – 09:15\nWelcome coffee\n\n\n09:15 – 10:00\nLecture: Imaging-based SRT data analysis and QC\n\n\n10:00 – 10:30\nPractical 3: Imaging-based SRT data analysis and QC\n\n\n10:30 – 10:45\nBreak\n\n\n10:45 – 11:30\nPractical 3 continued: Imaging-based SRT data analysis and QC\n\n\n11:30 – 12:15\nLecture: Segmentation-free analysis of SRT data\n\n\n12:15 – 13:15\nBreak\n\n\n13:15 – 14:45\nPractical 4: Segmentation-free analysis of SRT data\n\n\n14:45 – 15:30\nLecture: Sequencing-based SRT data analysis and QC\n\n\n15:30 – 15:45\nBreak\n\n\n15:45 – 17:15\nPractical 5: Sequencing-based SRT data analysis and QC"
+    "text": "Day 2 – Tuesday, December 15\n\n\n\n\n\n\n\nTime\nTopic\n\n\n\n\n09:00 – 09:15\nWelcome coffee\n\n\n09:15 – 10:00\nLecture: Imaging-based SRT data analysis and QC\n\n\n10:00 – 10:30\nPractical 2: Imaging-based SRT data analysis and QC\n\n\n10:30 – 10:45\nBreak\n\n\n10:45 – 11:30\nPractical 2 continued: Imaging-based SRT data analysis and QC\n\n\n11:30 – 12:15\nLecture: Segmentation-free analysis of SRT data\n\n\n12:15 – 13:15\nBreak\n\n\n13:15 – 14:45\nPractical 3: Segmentation-free analysis of SRT data\n\n\n14:45 – 15:30\nLecture: Sequencing-based SRT data analysis and QC\n\n\n15:30 – 15:45\nBreak\n\n\n15:45 – 17:15\nPractical 4: Sequencing-based SRT data analysis and QC"
   },
   {
     "objectID": "schedule.html#day-3-wednesday-december-16",
     "href": "schedule.html#day-3-wednesday-december-16",
     "title": "Schedule",
     "section": "Day 3 – Wednesday, December 16",
-    "text": "Day 3 – Wednesday, December 16\n\n\n\n\n\n\n\nTime\nTopic\n\n\n\n\n09:00 – 09:15\nWelcome coffee\n\n\n09:15 – 10:00\nLecture: SRT and single-cell data integration\n\n\n10:00 – 10:30\nPractical 6: SRT and single-cell data integration\n\n\n10:30 – 10:45\nBreak\n\n\n10:45 – 11:30\nPractical 6 continued: SRT and single-cell data integration\n\n\n11:30 – 12:15\nLecture: Spatial statistics\n\n\n12:15 – 13:15\nBreak and group photo\n\n\n13:15 – 14:00\nLecture: Spatially aware clustering\n\n\n14:00 – 16:30\nPractical 7: Domain identification and niche reconstruction"
+    "text": "Day 3 – Wednesday, December 16\n\n\n\n\n\n\n\nTime\nTopic\n\n\n\n\n09:00 – 09:15\nWelcome coffee\n\n\n09:15 – 10:00\nLecture: SRT and single-cell data integration\n\n\n10:00 – 10:30\nPractical 5: SRT and single-cell data integration\n\n\n10:30 – 10:45\nBreak\n\n\n10:45 – 11:30\nPractical 5 continued: SRT and single-cell data integration\n\n\n11:30 – 12:15\nLecture: Spatial statistics\n\n\n12:15 – 13:15\nBreak and group photo\n\n\n13:15 – 14:00\nLecture: Spatially aware clustering\n\n\n14:00 – 16:30\nPractical 8: Domain identification and niche reconstruction"
   },
   {
     "objectID": "schedule.html#day-4-thursday-december-17",
     "href": "schedule.html#day-4-thursday-december-17",
     "title": "Schedule",
     "section": "Day 4 – Thursday, December 17",
-    "text": "Day 4 – Thursday, December 17\n\n\n\n\n\n\n\nTime\nTopic\n\n\n\n\n09:00 – 09:15\nWelcome coffee\n\n\n09:15 – 10:00\nLecture: Cell–cell interactions\n\n\n10:00 – 10:15\nBreak\n\n\n10:15 – 11:45\nPractical 8: Cell–cell interactions\n\n\n11:45 – 12:00\nCourse wrap-up"
+    "text": "Day 4 – Thursday, December 17\n\n\n\n\n\n\n\nTime\nTopic\n\n\n\n\n09:00 – 09:15\nWelcome coffee\n\n\n09:15 – 10:00\nLecture: Cell–cell interactions\n\n\n10:00 – 10:15\nBreak\n\n\n10:15 – 11:45\nPractical 9: Cell–cell interactions\n\n\n11:45 – 12:00\nCourse wrap-up"
   },
   {
     "objectID": "index.html#about",
