@@ -31,7 +31,7 @@ a{color:#0089cf}a:hover{color:#006ba1}
     </div>
   </div>
   <div style="position:absolute;left:64px;top:146px;width:620px;height:440px;background:#f7f7f7;border:1px solid #dedede">
-    <div style="position:absolute;left:14px;top:10px;font-size:16px;color:#525252">space of the shared genes</div>
+    <div style="position:absolute;left:14px;top:10px;font-size:16px;color:#525252">shared genes, aligned (next slide)</div>
     <svg viewBox="0 0 620 440" style="position:absolute;left:0;top:0;width:620px;height:440px" role="img" aria-label="Reference cells in orange; one spatial cell in blue is linked to its five nearest reference cells">
       <sc-for list="{{links}}" as="l" hint-placeholder-count="5"><line x1="300" y1="220" x2="{{l.x}}" y2="{{l.y}}" stroke="#0089cf" stroke-width="2.5" opacity="{{l.o}}"></line></sc-for>
       <sc-for list="{{refs}}" as="p" hint-placeholder-count="40"><circle cx="{{p.x}}" cy="{{p.y}}" r="{{p.r}}" fill="{{p.c}}"></circle></sc-for>

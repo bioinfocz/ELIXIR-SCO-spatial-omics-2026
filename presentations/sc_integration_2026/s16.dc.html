@@ -34,7 +34,7 @@ code{font-family:inherit;font-weight:600;color:#006ba1}
   </div>
   <div style="position:absolute;left:64px;top:140px;width:556px;display:flex;flex-direction:column;gap:8px">
     <div style="font-size:20px;font-weight:700">1 · Cell types in space: add up M per cell type</div>
-    <div style="font-size:16px;line-height:1.35;color:#333333">Each row of M spreads one cell over the locations (the row sums to 1). Add the rows of all cells of one type: how many cells of that type the map puts at each location. <span style="color:#006ba1">Toy: three IT-ET cells put 0.6, 0.3 and 0.1 on one location → 1.0 IT-ET cell there.</span></div>
+    <div style="font-size:16px;line-height:1.35;color:#333333;min-height:65px">Each row of M spreads one cell over the locations (the row sums to 1). Add the rows of all cells of one type: how many cells of that type the map puts at each location. <span style="color:#006ba1">Toy: three IT-ET cells put 0.6, 0.3 and 0.1 on one location → 1.0 IT-ET cell there.</span></div>
     <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
       <div class="in" style="animation-delay:.1s"><img src="figs/l5/tangram_proj_01.png" alt="Tangram-projected density of IT-ET glutamatergic neurons: high across the cortex" style="width:100%;height:205px;object-fit:contain"><div style="font-size:16px;color:#333333">Tangram: IT-ET neurons</div></div>
       <div class="in" style="animation-delay:.3s"><img src="figs/l5/label_01.png" alt="MERFISH cells labelled IT-ET glutamatergic in orange: cortex and hippocampus" style="width:100%;height:205px;object-fit:contain"><div style="font-size:16px;color:#333333">MERFISH labels (orange)</div></div>
@@ -42,8 +42,8 @@ code{font-family:inherit;font-weight:600;color:#006ba1}
     <div style="font-size:17px;color:#333333">Spearman ρ with the labels: 0.55 (IT-ET), 0.55 (OPC-Oligo).</div>
   </div>
   <div style="position:absolute;left:660px;top:140px;width:556px;display:flex;flex-direction:column;gap:8px">
-    <div style="font-size:20px;font-weight:700">2 · Any reference gene in space: Mᵀ × S</div>
-    <div style="font-size:16px;line-height:1.35;color:#333333">Predicted value at a location = sum over all cells of (share of the cell placed there × the cell's expression of the gene). Works for genes not on the panel. <span style="color:#006ba1">Toy: shares 0.6 and 0.4, expression 10 and 5 → 0.6 × 10 + 0.4 × 5 = 8.</span></div>
+    <div style="font-size:20px;font-weight:700">2 · Imputed genes: the predicted matrix Mᵀ × S</div>
+    <div style="font-size:16px;line-height:1.35;color:#333333;min-height:65px">Mᵀ × S (previous slide) holds every reference gene at every location, so genes that are not on the panel are imputed too.</div>
     <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
       <div class="in" style="animation-delay:.5s"><img src="figs/l5/tangram_unmeasured_Tbr1.png" alt="Tangram-imputed Tbr1, orange scale, mostly cortex" style="width:100%;height:205px;object-fit:contain"><div style="font-size:16px;color:#333333">Tangram: Tbr1 (not on panel)</div></div>
       <div class="in" style="animation-delay:.7s"><img src="figs/l5/spage_unmeasured_Tbr1.png" alt="SpaGE-imputed Tbr1, orange scale, mostly cortex" style="width:100%;height:205px;object-fit:contain"><div style="font-size:16px;color:#333333">SpaGE: Tbr1</div></div>
