@@ -24,7 +24,7 @@ Access restricted to IMG
 * HTTP protocol - check firewall/antivirus settings, use http compatible browser
 
 
-👉 [**Login details sheet**](https://docs.google.com/spreadsheets):
+👉 [**Login details sheet**](https://docs.google.com/spreadsheets/d/1HsUAqe01eTP0rLZg06ZpLp40x2DDqL7Lh-2RlPuuNbw/edit?usp=sharing):
 
 1. Find your name in the table
 2. Open the link in your row in a web browser
