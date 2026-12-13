@@ -119,10 +119,10 @@
     "text": "All course materials are available in the course GitHub repository:\n\nPresentations (lecture slides): presentations/\nPracticals (notebooks and files for the hands-on sessions): practicals/"
   },
   {
-    "objectID": "info.html#access-to-server-for-praticals",
-    "href": "info.html#access-to-server-for-praticals",
+    "objectID": "info.html#access-jupyter-lab-for-practicals",
+    "href": "info.html#access-jupyter-lab-for-practicals",
     "title": "Info",
-    "section": "Access to server for praticals",
-    "text": "Access to server for praticals\nWe use dedicated remote server provided by e-INFRA CZ\n\n1.5 TB RAM, 196 cores\nrunning specific computational environment with singularity\n\nAccess restricted to IMG\n\neduroam, FreeWifiRadio-IMG, UTP\nno VPN!\nHTTP protocol - check firewall/antivirus settings, use http compatible browser\n\n👉 Login details sheet:\n\nFind your name in the table\nOpen the link in your row in a web browser\nLog in with the password from your row\n\nIf you have any trouble logging in, please ask one of the instructors."
+    "section": "Access Jupyter Lab for practicals",
+    "text": "Access Jupyter Lab for practicals\nWe use dedicated remote server provided by e-INFRA CZ\n\n1.5 TB RAM, 196 cores\nrunning specific computational environment with singularity\n\nAccess restricted to IMG\n\neduroam, FreeWifiRadio-IMG, UTP\nno VPN!\nHTTP protocol - check firewall/antivirus settings, use http compatible browser\n\n👉 Login details sheet:\n\nFind your name in the table\nOpen the link in your row in a web browser\nLog in with the password from your row\n\nIf you have any trouble logging in, please ask one of the instructors."
   }
 ]
