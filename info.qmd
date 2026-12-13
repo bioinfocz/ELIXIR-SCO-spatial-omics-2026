@@ -9,7 +9,7 @@ All course materials are available in the course [GitHub repository](https://git
 * **Presentations** (lecture slides): [`presentations/`](https://github.com/bioinfocz/ELIXIR-SCO-spatial-omics-2026/tree/main/presentations)
 * **Practicals** (notebooks and files for the hands-on sessions): [`practicals/`](https://github.com/bioinfocz/ELIXIR-SCO-spatial-omics-2026/tree/main/practicals)
 
-## Access to server for praticals
+## Access Jupyter Lab for practicals
 
 We use dedicated remote server provided by [e-INFRA CZ](https://docs.e-infra.cz/)
 
