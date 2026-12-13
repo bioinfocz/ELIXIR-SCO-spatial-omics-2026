@@ -11,20 +11,23 @@ All course materials are available in the course [GitHub repository](https://git
 
 ## Access to server for praticals
 
-We use dedicated remote server provided by (e-INFRA CZ)[https://docs.e-infra.cz/]
- - 1.5 TB ram, 196 cores
- - running specific computational environment with singularity
+We use dedicated remote server provided by [e-INFRA CZ](https://docs.e-infra.cz/)
+
+* 1.5 TB RAM, 196 cores
+* running specific computational environment with singularity
 
 
 Access restricted to IMG
- - eduroam, FreeWifiRadio-IMG, UTP
- - no VPN!
- - HTTP protocol - check firewall/antivirus settings, use http compatible browser
+
+* eduroam, FreeWifiRadio-IMG, UTP
+* no VPN!
+* HTTP protocol - check firewall/antivirus settings, use http compatible browser
 
 
-👉 (**Login details sheet**)[https://docs.google.com/spreadsheets]:
- 1. Find your name in the table
- 2. Open the link in your row in a web browser
- 3. Log in with the password from your row
+👉 [**Login details sheet**](https://docs.google.com/spreadsheets):
+
+1. Find your name in the table
+2. Open the link in your row in a web browser
+3. Log in with the password from your row
 
 If you have any trouble logging in, please ask one of the instructors.
