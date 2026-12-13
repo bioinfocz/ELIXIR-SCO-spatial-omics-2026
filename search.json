@@ -123,6 +123,6 @@
     "href": "info.html#access-to-server-for-praticals",
     "title": "Info",
     "section": "Access to server for praticals",
-    "text": "Access to server for praticals\nWe use dedicated remote server provided by (e-INFRA CZ)[https://docs.e-infra.cz/] - 1.5 TB ram, 196 cores - running specific computational environment with singularity\nAccess restricted to IMG - eduroam, FreeWifiRadio-IMG, UTP - no VPN! - HTTP protocol - check firewall/antivirus settings, use http compatible browser\n👉 (Login details sheet)[https://docs.google.com/spreadsheets]: 1. Find your name in the table 2. Open the link in your row in a web browser 3. Log in with the password from your row\nIf you have any trouble logging in, please ask one of the instructors."
+    "text": "Access to server for praticals\nWe use dedicated remote server provided by e-INFRA CZ\n\n1.5 TB RAM, 196 cores\nrunning specific computational environment with singularity\n\nAccess restricted to IMG\n\neduroam, FreeWifiRadio-IMG, UTP\nno VPN!\nHTTP protocol - check firewall/antivirus settings, use http compatible browser\n\n👉 Login details sheet:\n\nFind your name in the table\nOpen the link in your row in a web browser\nLog in with the password from your row\n\nIf you have any trouble logging in, please ask one of the instructors."
   }
 ]
