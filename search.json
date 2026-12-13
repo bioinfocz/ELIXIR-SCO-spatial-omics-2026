@@ -119,10 +119,10 @@
     "text": "All course materials are available in the course GitHub repository:\n\nPresentations (lecture slides): presentations/\nPracticals (notebooks and files for the hands-on sessions): practicals/"
   },
   {
-    "objectID": "info.html#access-to-your-computer",
-    "href": "info.html#access-to-your-computer",
+    "objectID": "info.html#access-to-server-for-praticals",
+    "href": "info.html#access-to-server-for-praticals",
     "title": "Info",
-    "section": "Access to your computer",
-    "text": "Access to your computer\nDuring the course, each participant works on their own virtual machine.\nThe table below lists, for each participant, the link to log in to the virtual machine and the password:\n👉 Participant computers – Google Sheet (link will be added before the course)\n\nFind your name in the table.\nOpen the link in your row in a web browser.\nLog in with the password from your row.\n\nIf you have any trouble logging in, please ask one of the instructors."
+    "section": "Access to server for praticals",
+    "text": "Access to server for praticals\nWe use dedicated remote server provided by (e-INFRA CZ)[https://docs.e-infra.cz/] - 1.5 TB ram, 196 cores - running specific computational environment with singularity\nAccess restricted to IMG - eduroam, FreeWifiRadio-IMG, UTP - no VPN! - HTTP protocol - check firewall/antivirus settings, use http compatible browser\n👉 (Login details sheet)[https://docs.google.com/spreadsheets]: 1. Find your name in the table 2. Open the link in your row in a web browser 3. Log in with the password from your row\nIf you have any trouble logging in, please ask one of the instructors."
   }
 ]
